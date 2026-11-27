@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#1a1a2e"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<title>にほんご Cards ✨ Japanese Pocket Cards</title>
+<meta name="description" content="Kawaii pocket flash cards to learn Japanese from English, or English from Japanese. 419 travel words and phrases, with audio and pronunciation guides."/>
+<title>にほんご Cards ✨ Japanese ⇄ English Pocket Cards</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎌</text></svg>"/>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet"/>
 <style>
@@ -29,30 +30,60 @@ body::after{
   background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
 }
 
-/* ── Stars ── */
 .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
 .star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle var(--dur) ease-in-out infinite var(--delay);}
 @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
 
-/* ── Header ── */
+.sticky-top{position:sticky;top:0;z-index:100;background:var(--bg);}
+
 .header{
-  position:sticky;top:0;z-index:100;background:var(--bg);
-  border-bottom:3px solid var(--surface2);
-  padding:14px 16px 10px;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px 8px;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:8px 12px;
 }
+.header-brand{display:flex;align-items:center;gap:8px;min-width:0;}
 .header h1{font-family:'Press Start 2P',monospace;font-size:.7rem;
   background:linear-gradient(90deg,var(--pink),var(--cyan),var(--yellow));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.4;}
 .header-icon{font-size:1.4rem;}
+.header-tools{display:flex;align-items:center;gap:8px;margin-left:auto;}
 .header-stats{font-family:'Press Start 2P',monospace;font-size:.45rem;color:var(--text-dim);display:flex;gap:6px;align-items:center;}
 .header-stats .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block;animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 
-/* ── Category nav ── */
+.mode-toggle{
+  display:flex;padding:3px;background:var(--surface);border:2px solid var(--surface2);
+  border-radius:10px;gap:2px;flex:1 1 auto;max-width:100%;
+}
+.mode-btn{
+  font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;font-size:.75rem;
+  border:2px solid transparent;background:transparent;color:var(--text-dim);
+  padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;line-height:1.2;
+  flex:1;text-align:center;transition:all .2s;
+}
+.mode-btn.active{
+  background:var(--surface2);color:var(--text);
+  border-color:rgba(78,205,196,.45);
+  box-shadow:0 0 10px rgba(78,205,196,.18);
+}
+.mode-btn:active{transform:scale(.97);}
+@media(min-width:480px){
+  .mode-toggle{flex:0 0 auto;max-width:none;}
+}
+
+.slow-btn{
+  font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;font-size:.7rem;
+  border:2px solid var(--surface2);background:var(--surface);color:var(--text-dim);
+  padding:5px 8px;border-radius:8px;cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;gap:4px;line-height:1.2;transition:all .2s;
+}
+.slow-btn[aria-pressed="true"]{border-color:var(--peach);color:var(--text);background:var(--surface2);box-shadow:0 0 8px rgba(255,176,133,.2);}
+.slow-btn:active{transform:scale(.95);}
+.slow-icon{font-size:.95rem;}
+
 .cat-nav{
-  position:sticky;top:54px;z-index:99;background:var(--bg);
-  padding:10px 0 10px 16px;overflow-x:auto;display:flex;gap:8px;
+  padding:8px 0 10px 16px;overflow-x:auto;display:flex;gap:8px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:2px solid var(--surface);
+  border-top:3px solid var(--surface2);
 }
 .cat-nav::-webkit-scrollbar{display:none;}
 .cat-btn{
@@ -65,39 +96,58 @@ body::after{
 .cat-btn:active{transform:scale(.95);}
 .cat-emoji{font-size:1rem;font-family:sans-serif;}
 
-/* ── Main ── */
 .main{position:relative;z-index:1;padding:16px;padding-bottom:100px;}
 .cat-section{margin-bottom:28px;}
-
 .cat-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px dashed var(--surface2);}
 .cat-header-emoji{font-size:1.8rem;}
 .cat-header h2{font-family:'Press Start 2P',monospace;font-size:.65rem;line-height:1.5;}
 .cat-header .count{font-family:'Press Start 2P',monospace;font-size:.4rem;color:var(--text-dim);margin-left:auto;}
 
-/* ── Card ── */
 .card{
   background:var(--surface);border:2px solid var(--surface2);border-radius:var(--radius);
   padding:16px;margin-bottom:10px;transition:all .2s;position:relative;overflow:hidden;
+  cursor:pointer;
 }
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
   background:linear-gradient(90deg,var(--card-accent,var(--cyan)),transparent);border-radius:var(--radius) var(--radius) 0 0;}
 .card:active{transform:scale(.98);background:var(--surface2);}
 .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;}
-.card-japanese{font-size:1.6rem;font-weight:900;line-height:1.3;letter-spacing:.02em;}
+.card-prompt{font-size:1.6rem;font-weight:900;line-height:1.3;letter-spacing:.02em;flex:1;min-width:0;}
+.card-top-right{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-top:2px;}
 .card-type{
   font-family:'Press Start 2P',monospace;font-size:.35rem;padding:4px 8px;border-radius:6px;
-  background:var(--surface2);color:var(--text-dim);flex-shrink:0;margin-top:6px;border:1px solid rgba(255,255,255,.06);
+  background:var(--surface2);color:var(--text-dim);flex-shrink:0;border:1px solid rgba(255,255,255,.06);
 }
+.speak-btns{display:flex;gap:4px;align-items:center;}
+.speak-btn{
+  min-width:32px;height:32px;border-radius:8px;border:2px solid var(--surface2);
+  background:var(--surface2);cursor:pointer;font-size:.95rem;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 6px;color:var(--text);
+  transition:all .15s;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;gap:2px;
+}
+.speak-btn .speak-lang{font-size:.55rem;letter-spacing:.02em;}
+.speak-btn:active{transform:scale(.9);}
+.speak-btn.speaking{border-color:var(--cyan);box-shadow:0 0 8px rgba(78,205,196,.35);}
+.speak-btn-alt{opacity:.9;}
 .card-reading{font-size:.85rem;color:var(--lavender);margin-bottom:4px;font-weight:700;}
-.card-romaji{font-size:.78rem;color:var(--text-dim);font-style:italic;margin-bottom:8px;}
-.card-english{font-size:.95rem;color:var(--yellow);font-weight:700;padding-top:8px;border-top:1px solid rgba(255,255,255,.05);}
+.card-romaji{font-size:.78rem;color:var(--text-dim);font-style:italic;margin-bottom:4px;}
+.card-enkana{font-size:.9rem;color:var(--mint);font-weight:700;margin-top:4px;letter-spacing:.04em;}
+.card-back{
+  display:none;padding-top:8px;border-top:1px solid rgba(255,255,255,.05);
+  animation:reveal .25s ease both;
+}
+.card.revealed .card-back{display:block;}
+.card-answer{font-size:1.15rem;color:var(--yellow);font-weight:700;line-height:1.4;}
 .card-note{font-size:.72rem;color:var(--text-dim);margin-top:6px;line-height:1.5;}
 .card-note span{color:var(--peach);}
+.flip-hint{font-size:.75rem;color:var(--text-dim);margin-top:6px;font-weight:700;}
+.card.revealed .flip-hint{display:none;}
 
 .card.sentence{border-left:3px solid var(--card-accent,var(--mint));}
-.card.sentence .card-japanese{font-size:1.25rem;}
+.card.sentence .card-prompt{font-size:1.25rem;}
+body.mode-en .card-prompt{font-size:1.5rem;}
+body.mode-en .card.sentence .card-prompt{font-size:1.25rem;}
 
-/* ── Search ── */
 .search-wrap{position:relative;margin-bottom:20px;}
 .search-wrap input{
   width:100%;font-family:'M PLUS Rounded 1c',sans-serif;font-size:.9rem;
@@ -108,7 +158,6 @@ body::after{
 .search-wrap input::placeholder{color:var(--text-dim);}
 .search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--text-dim);pointer-events:none;}
 
-/* ── Bottom bar ── */
 .bottom-bar{
   position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--bg2);
   border-top:3px solid var(--surface2);
@@ -122,33 +171,51 @@ body::after{
 }
 .bottom-btn.active{color:var(--cyan);}
 .bottom-btn .b-icon{font-size:1.2rem;font-family:sans-serif;}
+.bottom-btn .b-label{display:block;}
 .bottom-btn:active{transform:scale(.9);}
 
-/* ── No results ── */
 .no-results{text-align:center;padding:40px 20px;color:var(--text-dim);display:none;}
 .no-results .nr-emoji{font-size:2.5rem;margin-bottom:12px;}
 .no-results p{font-family:'Press Start 2P',monospace;font-size:.55rem;line-height:2;}
 
-/* ── Progress ── */
 .progress-wrap{background:var(--surface);border-radius:6px;height:6px;margin:8px 0 16px;overflow:hidden;}
 .progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--mint));transition:width .5s ease;}
 
+.speak-toast{
+  position:fixed;left:16px;right:16px;bottom:72px;z-index:120;
+  background:var(--surface2);border:2px solid var(--peach);border-radius:10px;
+  color:var(--text);padding:10px 14px;font-size:.85rem;font-weight:700;line-height:1.4;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;text-align:center;
+}
+.speak-toast.show{display:block;animation:reveal .2s ease both;}
+
 .card{animation:slideUp .3s ease both;}
 @keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
-@media(min-width:480px){.main{max-width:460px;margin:0 auto;}}
+@media(min-width:480px){.main{max-width:460px;margin:0 auto;}.speak-toast{max-width:460px;left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 32px);}}
 </style>
 </head>
-<body>
+<body class="mode-ja">
 
 <div class="stars" id="stars"></div>
 
-<div class="header">
-  <div><span class="header-icon">🎌</span> <h1>にほんご Cards</h1></div>
-  <div class="header-stats"><span class="dot"></span><span id="wordCount">0</span></div>
+<div class="sticky-top">
+  <div class="header">
+    <div class="header-brand"><span class="header-icon" id="headerIcon">🎌</span> <h1 id="headerTitle">にほんご Cards</h1></div>
+    <div class="mode-toggle" role="group" aria-label="Study language">
+      <button type="button" class="mode-btn active" data-mode="ja" id="modeJa">Learn Japanese</button>
+      <button type="button" class="mode-btn" data-mode="en" id="modeEn">英語を学ぶ</button>
+    </div>
+    <div class="header-tools">
+      <button type="button" class="slow-btn" id="slowBtn" aria-pressed="false" title="Slow pronunciation">
+        <span class="slow-icon">🐌</span><span class="slow-label" id="slowLabel">Slow</span>
+      </button>
+      <div class="header-stats"><span class="dot"></span><span id="wordCount">0</span></div>
+    </div>
+  </div>
+  <div class="cat-nav" id="catNav"></div>
 </div>
-
-<div class="cat-nav" id="catNav"></div>
 
 <div class="main">
   <div class="search-wrap">
@@ -157,541 +224,611 @@ body::after{
   </div>
   <div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
   <div id="cardContainer"></div>
-  <div class="no-results" id="noResults"><div class="nr-emoji">🔮</div><p>No cards found...<br/>Try a different search!</p></div>
+  <div class="no-results" id="noResults"><div class="nr-emoji">🔮</div><p id="noResultsText">No cards found...<br/>Try a different search!</p></div>
 </div>
 
 <div class="bottom-bar">
-  <button class="bottom-btn active" data-view="all"><span class="b-icon">📚</span>All</button>
-  <button class="bottom-btn" data-view="words"><span class="b-icon">🔤</span>Words</button>
-  <button class="bottom-btn" data-view="sentences"><span class="b-icon">💬</span>Phrases</button>
-  <button class="bottom-btn" data-view="shuffle"><span class="b-icon">🎲</span>Shuffle</button>
+  <button class="bottom-btn active" data-view="all"><span class="b-icon">📚</span><span class="b-label">All</span></button>
+  <button class="bottom-btn" data-view="words"><span class="b-icon">🔤</span><span class="b-label">Words</span></button>
+  <button class="bottom-btn" data-view="sentences"><span class="b-icon">💬</span><span class="b-label">Phrases</span></button>
+  <button class="bottom-btn" data-view="shuffle"><span class="b-icon">🎲</span><span class="b-label">Shuffle</span></button>
 </div>
+
+<div class="speak-toast" id="speakToast" role="status"></div>
 
 <script>
 const DATA=[
   {id:'konbini',name:'Konbini',nameJp:'コンビニ',emoji:'🏪',accent:'#ff6b9d',
     words:[
-      {jp:'レジ',reading:'レジ',romaji:'reji',en:'Cash register',type:'katakana'},
-      {jp:'袋',reading:'ふくろ',romaji:'fukuro',en:'Bag',type:'kanji'},
-      {jp:'温める',reading:'あたためる',romaji:'atatameru',en:'To heat up',type:'kanji'},
-      {jp:'お弁当',reading:'おべんとう',romaji:'obentō',en:'Bento / lunch box',type:'kanji'},
-      {jp:'おにぎり',reading:'おにぎり',romaji:'onigiri',en:'Rice ball',type:'hiragana'},
-      {jp:'お箸',reading:'おはし',romaji:'ohashi',en:'Chopsticks',type:'kanji'},
-      {jp:'支払い',reading:'しはらい',romaji:'shiharai',en:'Payment',type:'kanji'},
-      {jp:'レシート',reading:'レシート',romaji:'reshīto',en:'Receipt',type:'katakana'},
-      {jp:'電子マネー',reading:'でんしマネー',romaji:'denshi manē',en:'Electronic money / IC card',type:'kanji'},
-      {jp:'ストロー',reading:'ストロー',romaji:'sutorō',en:'Straw',type:'katakana'},
-      {jp:'スプーン',reading:'スプーン',romaji:'supūn',en:'Spoon',type:'katakana'},
-      {jp:'フォーク',reading:'フォーク',romaji:'fōku',en:'Fork',type:'katakana'},
-      {jp:'ペットボトル',reading:'ペットボトル',romaji:'petto botoru',en:'Plastic bottle',type:'katakana'},
-      {jp:'充電',reading:'じゅうでん',romaji:'jūden',en:'Charging (a battery / IC card)',type:'kanji'},
-      {jp:'お手洗い',reading:'おてあらい',romaji:'otearai',en:'Restroom',type:'kanji'},
-      {jp:'雑誌',reading:'ざっし',romaji:'zasshi',en:'Magazine',type:'kanji'},
-      {jp:'コピー',reading:'コピー',romaji:'kopī',en:'Photocopy',type:'katakana'},
-      {jp:'電子レンジ',reading:'でんしレンジ',romaji:'denshi renji',en:'Microwave',type:'kanji'},
-      {jp:'お湯',reading:'おゆ',romaji:'oyu',en:'Hot water',type:'kanji'},
+      {jp:'レジ',reading:'レジ',romaji:'reji',en:'Cash register',type:'katakana',enKana:'キャッシュ・レジスター'},
+      {jp:'袋',reading:'ふくろ',romaji:'fukuro',en:'Bag',type:'kanji',enKana:'バッグ'},
+      {jp:'温める',reading:'あたためる',romaji:'atatameru',en:'To heat up',type:'kanji',enSay:'Heat it up',enKana:'ヒート・イット・アップ'},
+      {jp:'お弁当',reading:'おべんとう',romaji:'obentō',en:'Bento / lunch box',type:'kanji',enSay:'A lunch box',enKana:'ア・ランチボックス'},
+      {jp:'おにぎり',reading:'おにぎり',romaji:'onigiri',en:'Rice ball',type:'hiragana',enKana:'ライスボール'},
+      {jp:'お箸',reading:'おはし',romaji:'ohashi',en:'Chopsticks',type:'kanji',enKana:'チョップスティックス'},
+      {jp:'支払い',reading:'しはらい',romaji:'shiharai',en:'Payment',type:'kanji',enKana:'ペイメント'},
+      {jp:'レシート',reading:'レシート',romaji:'reshīto',en:'Receipt',type:'katakana',enKana:'レシート'},
+      {jp:'電子マネー',reading:'でんしマネー',romaji:'denshi manē',en:'Electronic money / IC card',type:'kanji',enSay:'E-money',enKana:'イーマネー'},
+      {jp:'ストロー',reading:'ストロー',romaji:'sutorō',en:'Straw',type:'katakana',enKana:'ストロー'},
+      {jp:'スプーン',reading:'スプーン',romaji:'supūn',en:'Spoon',type:'katakana',enKana:'スプーン'},
+      {jp:'フォーク',reading:'フォーク',romaji:'fōku',en:'Fork',type:'katakana',enKana:'フォーク'},
+      {jp:'ペットボトル',reading:'ペットボトル',romaji:'petto botoru',en:'Plastic bottle',type:'katakana',enKana:'プラスチック・ボトル'},
+      {jp:'充電',reading:'じゅうでん',romaji:'jūden',en:'Charging (a battery / IC card)',type:'kanji',enSay:'Charging',enKana:'チャージング'},
+      {jp:'お手洗い',reading:'おてあらい',romaji:'otearai',en:'Restroom',type:'kanji',enKana:'レストルーム'},
+      {jp:'雑誌',reading:'ざっし',romaji:'zasshi',en:'Magazine',type:'kanji',enKana:'マガジン'},
+      {jp:'コピー',reading:'コピー',romaji:'kopī',en:'Photocopy',type:'katakana',enKana:'フォトコピー'},
+      {jp:'電子レンジ',reading:'でんしレンジ',romaji:'denshi renji',en:'Microwave',type:'kanji',enKana:'マイクロウェーブ'},
+      {jp:'お湯',reading:'おゆ',romaji:'oyu',en:'Hot water',type:'kanji',enKana:'ホットウォーター'},
     ],
     sentences:[
-      {jp:'温めますか？',reading:'あたためますか？',romaji:'Atatamemasu ka?',en:'Shall I heat it up?',note:'Staff will ask you this for bento/onigiri'},
-      {jp:'袋はいりますか？',reading:'ふくろはいりますか？',romaji:'Fukuro wa irimasu ka?',en:'Do you need a bag?',note:'Bags cost ¥3–5'},
-      {jp:'お箸をつけてください',reading:'おはしをつけてください',romaji:'Ohashi o tsukete kudasai',en:'Please include chopsticks'},
-      {jp:'Suicaで払います',reading:'スイカではらいます',romaji:'Suika de haraimasu',en:"I'll pay with Suica",note:'Works with any IC card'},
-      {jp:'レシートはいりません',reading:'レシートはいりません',romaji:'Reshīto wa irimasen',en:"I don't need a receipt"},
-      {jp:'袋はいりません',reading:'ふくろはいりません',romaji:'Fukuro wa irimasen',en:"I don't need a bag"},
-      {jp:'ポイントカードはありますか？',reading:'ポイントカードはありますか？',romaji:'Pointo kādo wa arimasu ka?',en:'Do you have a point card?',note:'Staff will ask — say はい or 大丈夫です'},
-      {jp:'これください',reading:'これください',romaji:'Kore kudasai',en:'This one, please',note:'Point at the item'},
-      {jp:'お手洗いはどこですか？',reading:'おてあらいはどこですか？',romaji:'Otearai wa doko desu ka?',en:'Where is the restroom?'},
-      {jp:'温めないでください',reading:'あたためないでください',romaji:'Atatamenaide kudasai',en:"Please don't heat it up"},
-      {jp:'チャージしたいです',reading:'チャージしたいです',romaji:'Chāji shitai desu',en:"I'd like to add money to my IC card",note:'At the register or a charge machine'},
-      {jp:'コピーしたいです',reading:'コピーしたいです',romaji:'Kopī shitai desu',en:"I'd like to make a photocopy"},
+      {jp:'温めますか？',reading:'あたためますか？',romaji:'Atatamemasu ka?',en:'Shall I heat it up?',enKana:'シャル・アイ・ヒート・イット・アップ？',note:'Staff will ask you this for bento/onigiri',noteJa:'弁当やおにぎりで店員が聞きます'},
+      {jp:'袋はいりますか？',reading:'ふくろはいりますか？',romaji:'Fukuro wa irimasu ka?',en:'Do you need a bag?',enKana:'ドゥー・ユー・ニード・ア・バッグ？',note:'Bags cost ¥3–5',noteJa:'袋は3〜5円かかることが多いです'},
+      {jp:'お箸をつけてください',reading:'おはしをつけてください',romaji:'Ohashi o tsukete kudasai',en:'Please include chopsticks',enKana:'プリーズ・インクルード・チョップスティックス'},
+      {jp:'Suicaで払います',reading:'スイカではらいます',romaji:'Suika de haraimasu',en:"I'll pay with Suica",enKana:'アイル・ペイ・ウィズ・スイカ',note:'Works with any IC card',noteJa:'他のICカードでも使えます'},
+      {jp:'レシートはいりません',reading:'レシートはいりません',romaji:'Reshīto wa irimasen',en:"I don't need a receipt",enKana:'アイ・ドント・ニード・ア・レシート'},
+      {jp:'袋はいりません',reading:'ふくろはいりません',romaji:'Fukuro wa irimasen',en:"I don't need a bag",enKana:'アイ・ドント・ニード・ア・バッグ'},
+      {jp:'ポイントカードはありますか？',reading:'ポイントカードはありますか？',romaji:'Pointo kādo wa arimasu ka?',en:'Do you have a point card?',enKana:'ドゥー・ユー・ハブ・ア・ポイントカード？',note:'Staff will ask — say はい or 大丈夫です',noteJa:'店員が聞きます。「はい」か「大丈夫です」と答えましょう'},
+      {jp:'これください',reading:'これください',romaji:'Kore kudasai',en:'This one, please',enKana:'ディス・ワン、プリーズ',note:'Point at the item',noteJa:'商品を指差してください'},
+      {jp:'お手洗いはどこですか？',reading:'おてあらいはどこですか？',romaji:'Otearai wa doko desu ka?',en:'Where is the restroom?',enKana:'ウェア・イズ・ザ・レストルーム？'},
+      {jp:'温めないでください',reading:'あたためないでください',romaji:'Atatamenaide kudasai',en:"Please don't heat it up",enKana:'プリーズ・ドント・ヒート・イット・アップ'},
+      {jp:'チャージしたいです',reading:'チャージしたいです',romaji:'Chāji shitai desu',en:"I'd like to add money to my IC card",enKana:'アイド・ライク・トゥー・アド・マネー・トゥー・マイ・アイシーカード',note:'At the register or a charge machine',noteJa:'レジまたはチャージ機で'},
+      {jp:'コピーしたいです',reading:'コピーしたいです',romaji:'Kopī shitai desu',en:"I'd like to make a photocopy",enKana:'アイド・ライク・トゥー・メイク・ア・フォトコピー'},
     ]
   },
   {id:'restaurant',name:'Restaurant',nameJp:'レストラン',emoji:'🍱',accent:'#ffe66d',
     words:[
-      {jp:'予約',reading:'よやく',romaji:'yoyaku',en:'Reservation',type:'kanji'},
-      {jp:'メニュー',reading:'メニュー',romaji:'menyū',en:'Menu',type:'katakana'},
-      {jp:'注文',reading:'ちゅうもん',romaji:'chūmon',en:'Order',type:'kanji'},
-      {jp:'お会計',reading:'おかいけい',romaji:'okaikei',en:'The bill / check',type:'kanji'},
-      {jp:'おすすめ',reading:'おすすめ',romaji:'osusume',en:'Recommendation',type:'hiragana'},
-      {jp:'食べ放題',reading:'たべほうだい',romaji:'tabehōdai',en:'All-you-can-eat',type:'kanji'},
-      {jp:'飲み放題',reading:'のみほうだい',romaji:'nomihōdai',en:'All-you-can-drink',type:'kanji'},
-      {jp:'定食',reading:'ていしょく',romaji:'teishoku',en:'Set meal',type:'kanji'},
-      {jp:'お水',reading:'おみず',romaji:'omizu',en:'Water',type:'kanji'},
-      {jp:'お皿',reading:'おさら',romaji:'osara',en:'Plate',type:'kanji'},
-      {jp:'取り皿',reading:'とりざら',romaji:'torizara',en:'Small sharing plate',type:'kanji'},
-      {jp:'お替わり',reading:'おかわり',romaji:'okawari',en:'Refill / second serving',type:'kanji'},
-      {jp:'店員',reading:'てんいん',romaji:"ten'in",en:'Waiter / staff member',type:'kanji'},
-      {jp:'禁煙席',reading:'きんえんせき',romaji:"kin'enseki",en:'Non-smoking seat',type:'kanji'},
-      {jp:'喫煙席',reading:'きつえんせき',romaji:'kitsuenseki',en:'Smoking seat',type:'kanji'},
-      {jp:'ベジタリアン',reading:'ベジタリアン',romaji:'bejitarian',en:'Vegetarian',type:'katakana'},
-      {jp:'美味しい',reading:'おいしい',romaji:'oishii',en:'Delicious',type:'kanji'},
-      {jp:'辛い',reading:'からい',romaji:'karai',en:'Spicy / hot',type:'kanji'},
-      {jp:'生ビール',reading:'なまビール',romaji:'nama bīru',en:'Draft beer',type:'kanji'},
-      {jp:'醤油',reading:'しょうゆ',romaji:'shōyu',en:'Soy sauce',type:'kanji'},
+      {jp:'予約',reading:'よやく',romaji:'yoyaku',en:'Reservation',type:'kanji',enKana:'レザベーション'},
+      {jp:'メニュー',reading:'メニュー',romaji:'menyū',en:'Menu',type:'katakana',enKana:'メニュー'},
+      {jp:'注文',reading:'ちゅうもん',romaji:'chūmon',en:'Order',type:'kanji',enKana:'オーダー'},
+      {jp:'お会計',reading:'おかいけい',romaji:'okaikei',en:'The bill / check',type:'kanji',enSay:'The check',enKana:'ザ・チェック'},
+      {jp:'おすすめ',reading:'おすすめ',romaji:'osusume',en:'Recommendation',type:'hiragana',enKana:'レコメンデーション'},
+      {jp:'食べ放題',reading:'たべほうだい',romaji:'tabehōdai',en:'All-you-can-eat',type:'kanji',enKana:'オールユーキャンイート'},
+      {jp:'飲み放題',reading:'のみほうだい',romaji:'nomihōdai',en:'All-you-can-drink',type:'kanji',enKana:'オールユーキャンドリンク'},
+      {jp:'定食',reading:'ていしょく',romaji:'teishoku',en:'Set meal',type:'kanji',enKana:'セットミール'},
+      {jp:'お水',reading:'おみず',romaji:'omizu',en:'Water',type:'kanji',enKana:'ウォーター'},
+      {jp:'お皿',reading:'おさら',romaji:'osara',en:'Plate',type:'kanji',enKana:'プレート'},
+      {jp:'取り皿',reading:'とりざら',romaji:'torizara',en:'Small sharing plate',type:'kanji',enKana:'スモール・シェアリング・プレート'},
+      {jp:'お替わり',reading:'おかわり',romaji:'okawari',en:'Refill / second serving',type:'kanji',enSay:'A refill',enKana:'ア・リフィル'},
+      {jp:'店員',reading:'てんいん',romaji:"ten'in",en:'Waiter / staff member',type:'kanji',enSay:'Waiter',enKana:'ウェイター'},
+      {jp:'禁煙席',reading:'きんえんせき',romaji:"kin'enseki",en:'Non-smoking seat',type:'kanji',enKana:'ノン・スモーキング・シート'},
+      {jp:'喫煙席',reading:'きつえんせき',romaji:'kitsuenseki',en:'Smoking seat',type:'kanji',enKana:'スモーキング・シート'},
+      {jp:'ベジタリアン',reading:'ベジタリアン',romaji:'bejitarian',en:'Vegetarian',type:'katakana',enKana:'ベジタリアン'},
+      {jp:'美味しい',reading:'おいしい',romaji:'oishii',en:'Delicious',type:'kanji',enKana:'デリシャス'},
+      {jp:'辛い',reading:'からい',romaji:'karai',en:'Spicy / hot',type:'kanji',enSay:'Spicy',enKana:'スパイシー'},
+      {jp:'生ビール',reading:'なまビール',romaji:'nama bīru',en:'Draft beer',type:'kanji',enKana:'ドラフト・ビア'},
+      {jp:'醤油',reading:'しょうゆ',romaji:'shōyu',en:'Soy sauce',type:'kanji',enKana:'ソイソース'},
     ],
     sentences:[
-      {jp:'すみません、注文をお願いします',reading:'すみません、ちゅうもんをおねがいします',romaji:'Sumimasen, chūmon o onegai shimasu',en:"Excuse me, I'd like to order",note:'Raise your hand slightly'},
-      {jp:'おすすめは何ですか？',reading:'おすすめはなんですか？',romaji:'Osusume wa nan desu ka?',en:'What do you recommend?'},
-      {jp:'お会計をお願いします',reading:'おかいけいをおねがいします',romaji:'Okaikei o onegai shimasu',en:'The check, please'},
-      {jp:'二名です',reading:'にめいです',romaji:'Nimei desu',en:'Two people (party of 2)',note:'一名 (1), 三名 (3), 四名 (4)'},
-      {jp:'アレルギーがあります',reading:'アレルギーがあります',romaji:'Arerugī ga arimasu',en:'I have an allergy',note:'Follow with the allergen name'},
-      {jp:'これは何ですか？',reading:'これはなんですか？',romaji:'Kore wa nan desu ka?',en:'What is this?',note:'Point at menu item'},
-      {jp:'別々でお願いします',reading:'べつべつでおねがいします',romaji:'Betsubetsu de onegai shimasu',en:'Separate checks, please'},
-      {jp:'お水をください',reading:'おみずをください',romaji:'Omizu o kudasai',en:'Water, please',note:'Water is free at most restaurants'},
-      {jp:'予約しています',reading:'よやくしています',romaji:'Yoyaku shite imasu',en:'I have a reservation'},
-      {jp:'辛いのは苦手です',reading:'からいのはにがてです',romaji:'Karai no wa nigate desu',en:"I can't handle spicy food"},
-      {jp:'とても美味しいです',reading:'とてもおいしいです',romaji:'Totemo oishii desu',en:"It's very delicious"},
-      {jp:'同じものをください',reading:'おなじものをください',romaji:'Onaji mono o kudasai',en:'The same thing, please'},
-      {jp:'ベジタリアン料理はありますか？',reading:'ベジタリアンりょうりはありますか？',romaji:'Bejitarian ryōri wa arimasu ka?',en:'Do you have any vegetarian dishes?'},
+      {jp:'すみません、注文をお願いします',reading:'すみません、ちゅうもんをおねがいします',romaji:'Sumimasen, chūmon o onegai shimasu',en:"Excuse me, I'd like to order",enKana:'エクスキューズ・ミー、アイド・ライク・トゥー・オーダー',note:'Raise your hand slightly',noteJa:'軽く手を挙げましょう'},
+      {jp:'おすすめは何ですか？',reading:'おすすめはなんですか？',romaji:'Osusume wa nan desu ka?',en:'What do you recommend?',enKana:'ワット・ドゥー・ユー・レコメンド？'},
+      {jp:'お会計をお願いします',reading:'おかいけいをおねがいします',romaji:'Okaikei o onegai shimasu',en:'The check, please',enKana:'ザ・チェック、プリーズ'},
+      {jp:'二名です',reading:'にめいです',romaji:'Nimei desu',en:'Two people (party of 2)',enSay:'A table for two',enKana:'ア・テーブル・フォー・トゥー',note:'一名 (1), 三名 (3), 四名 (4)',noteJa:'一名（1人）、三名（3人）、四名（4人）'},
+      {jp:'アレルギーがあります',reading:'アレルギーがあります',romaji:'Arerugī ga arimasu',en:'I have an allergy',enKana:'アイ・ハブ・アン・アラジー',note:'Follow with the allergen name',noteJa:'続けてアレルゲンの名前を伝えましょう'},
+      {jp:'これは何ですか？',reading:'これはなんですか？',romaji:'Kore wa nan desu ka?',en:'What is this?',enKana:'ワット・イズ・ディス？',note:'Point at menu item',noteJa:'メニューの料理を指差してください'},
+      {jp:'別々でお願いします',reading:'べつべつでおねがいします',romaji:'Betsubetsu de onegai shimasu',en:'Separate checks, please',enKana:'セパレート・チェックス、プリーズ'},
+      {jp:'お水をください',reading:'おみずをください',romaji:'Omizu o kudasai',en:'Water, please',enKana:'ウォーター、プリーズ',note:'Water is free at most restaurants',noteJa:'多くの店で水は無料です'},
+      {jp:'予約しています',reading:'よやくしています',romaji:'Yoyaku shite imasu',en:'I have a reservation',enKana:'アイ・ハブ・ア・レザベーション'},
+      {jp:'辛いのは苦手です',reading:'からいのはにがてです',romaji:'Karai no wa nigate desu',en:"I can't handle spicy food",enKana:'アイ・キャント・ハンドル・スパイシー・フード'},
+      {jp:'とても美味しいです',reading:'とてもおいしいです',romaji:'Totemo oishii desu',en:"It's very delicious",enKana:'イッツ・ベリー・デリシャス'},
+      {jp:'同じものをください',reading:'おなじものをください',romaji:'Onaji mono o kudasai',en:'The same thing, please',enKana:'ザ・セイム・シング、プリーズ'},
+      {jp:'ベジタリアン料理はありますか？',reading:'ベジタリアンりょうりはありますか？',romaji:'Bejitarian ryōri wa arimasu ka?',en:'Do you have any vegetarian dishes?',enKana:'ドゥー・ユー・ハブ・エニー・ベジタリアン・ディッシュズ？'},
     ]
   },
   {id:'cafe',name:'Café',nameJp:'カフェ',emoji:'☕',accent:'#ffb085',
     words:[
-      {jp:'コーヒー',reading:'コーヒー',romaji:'kōhī',en:'Coffee',type:'katakana'},
-      {jp:'紅茶',reading:'こうちゃ',romaji:'kōcha',en:'Black tea',type:'kanji'},
-      {jp:'抹茶',reading:'まっちゃ',romaji:'matcha',en:'Matcha green tea',type:'kanji'},
-      {jp:'アイス',reading:'アイス',romaji:'aisu',en:'Iced',type:'katakana'},
-      {jp:'ホット',reading:'ホット',romaji:'hotto',en:'Hot',type:'katakana'},
-      {jp:'砂糖',reading:'さとう',romaji:'satō',en:'Sugar',type:'kanji'},
-      {jp:'ミルク',reading:'ミルク',romaji:'miruku',en:'Milk',type:'katakana'},
-      {jp:'ケーキ',reading:'ケーキ',romaji:'kēki',en:'Cake',type:'katakana'},
-      {jp:'席',reading:'せき',romaji:'seki',en:'Seat',type:'kanji'},
-      {jp:'甘い',reading:'あまい',romaji:'amai',en:'Sweet',type:'kanji'},
-      {jp:'苦い',reading:'にがい',romaji:'nigai',en:'Bitter',type:'kanji'},
-      {jp:'お茶',reading:'おちゃ',romaji:'ocha',en:'Tea (usually green tea)',type:'kanji'},
-      {jp:'抹茶ラテ',reading:'まっちゃラテ',romaji:'matcha rate',en:'Matcha latte',type:'kanji'},
-      {jp:'カフェラテ',reading:'カフェラテ',romaji:'kafe rate',en:'Café latte',type:'katakana'},
-      {jp:'パン',reading:'パン',romaji:'pan',en:'Bread',type:'katakana'},
-      {jp:'サンドイッチ',reading:'サンドイッチ',romaji:'sandoitchi',en:'Sandwich',type:'katakana'},
-      {jp:'テイクアウト',reading:'テイクアウト',romaji:'teikuauto',en:'Takeout',type:'katakana'},
+      {jp:'コーヒー',reading:'コーヒー',romaji:'kōhī',en:'Coffee',type:'katakana',enKana:'コーヒー'},
+      {jp:'紅茶',reading:'こうちゃ',romaji:'kōcha',en:'Black tea',type:'kanji',enKana:'ブラックティー'},
+      {jp:'抹茶',reading:'まっちゃ',romaji:'matcha',en:'Matcha green tea',type:'kanji',enKana:'マッチャ・グリーンティー'},
+      {jp:'アイス',reading:'アイス',romaji:'aisu',en:'Iced',type:'katakana',enKana:'アイスト'},
+      {jp:'ホット',reading:'ホット',romaji:'hotto',en:'Hot',type:'katakana',enKana:'ホット'},
+      {jp:'砂糖',reading:'さとう',romaji:'satō',en:'Sugar',type:'kanji',enKana:'シュガー'},
+      {jp:'ミルク',reading:'ミルク',romaji:'miruku',en:'Milk',type:'katakana',enKana:'ミルク'},
+      {jp:'ケーキ',reading:'ケーキ',romaji:'kēki',en:'Cake',type:'katakana',enKana:'ケーキ'},
+      {jp:'席',reading:'せき',romaji:'seki',en:'Seat',type:'kanji',enKana:'シート'},
+      {jp:'甘い',reading:'あまい',romaji:'amai',en:'Sweet',type:'kanji',enKana:'スイート'},
+      {jp:'苦い',reading:'にがい',romaji:'nigai',en:'Bitter',type:'kanji',enKana:'ビター'},
+      {jp:'お茶',reading:'おちゃ',romaji:'ocha',en:'Tea (usually green tea)',type:'kanji',enSay:'Tea',enKana:'ティー'},
+      {jp:'抹茶ラテ',reading:'まっちゃラテ',romaji:'matcha rate',en:'Matcha latte',type:'kanji',enKana:'マッチャ・ラテ'},
+      {jp:'カフェラテ',reading:'カフェラテ',romaji:'kafe rate',en:'Café latte',type:'katakana',enKana:'カフェラテ'},
+      {jp:'パン',reading:'パン',romaji:'pan',en:'Bread',type:'katakana',enKana:'ブレッド'},
+      {jp:'サンドイッチ',reading:'サンドイッチ',romaji:'sandoitchi',en:'Sandwich',type:'katakana',enKana:'サンドイッチ'},
+      {jp:'テイクアウト',reading:'テイクアウト',romaji:'teikuauto',en:'Takeout',type:'katakana',enKana:'テイクアウト'},
     ],
     sentences:[
-      {jp:'アイスコーヒーをひとつください',reading:'アイスコーヒーをひとつください',romaji:'Aisu kōhī o hitotsu kudasai',en:'One iced coffee, please',note:'ひとつ(1) ふたつ(2) みっつ(3)'},
-      {jp:'店内で食べます',reading:'てんないでたべます',romaji:'Tennai de tabemasu',en:"I'll eat here (dine in)"},
-      {jp:'持ち帰りで',reading:'もちかえりで',romaji:'Mochikaeri de',en:'To go / takeout',note:'Also テイクアウトで'},
-      {jp:'Wi-Fiはありますか？',reading:'ワイファイはありますか？',romaji:'Waifai wa arimasu ka?',en:'Do you have Wi-Fi?'},
-      {jp:'コンセントはありますか？',reading:'コンセントはありますか？',romaji:'Konsento wa arimasu ka?',en:'Is there a power outlet?',note:'Essential for café work!'},
-      {jp:'砂糖なしでお願いします',reading:'さとうなしでおねがいします',romaji:'Satō nashi de onegai shimasu',en:'Without sugar, please'},
-      {jp:'メニューをください',reading:'メニューをください',romaji:'Menyū o kudasai',en:'The menu, please'},
-      {jp:'静かな席はありますか？',reading:'しずかなせきはありますか？',romaji:'Shizuka na seki wa arimasu ka?',en:'Do you have a quiet seat?'},
-      {jp:'トイレはどこですか？',reading:'トイレはどこですか？',romaji:'Toire wa doko desu ka?',en:'Where is the restroom?'},
-      {jp:'カードで払えますか？',reading:'カードではらえますか？',romaji:'Kādo de haraemasu ka?',en:'Can I pay by card?'},
-      {jp:'おすすめのケーキは何ですか？',reading:'おすすめのケーキはなんですか？',romaji:'Osusume no kēki wa nan desu ka?',en:'Which cake do you recommend?'},
+      {jp:'アイスコーヒーをひとつください',reading:'アイスコーヒーをひとつください',romaji:'Aisu kōhī o hitotsu kudasai',en:'One iced coffee, please',enKana:'ワン・アイスト・コーヒー、プリーズ',note:'ひとつ(1) ふたつ(2) みっつ(3)',noteJa:'ひとつ（1）、ふたつ（2）、みっつ（3）'},
+      {jp:'店内で食べます',reading:'てんないでたべます',romaji:'Tennai de tabemasu',en:"I'll eat here (dine in)",enSay:"I'll eat here",enKana:'アイル・イート・ヒア'},
+      {jp:'持ち帰りで',reading:'もちかえりで',romaji:'Mochikaeri de',en:'To go / takeout',enSay:'To go, please',enKana:'トゥー・ゴー、プリーズ',note:'Also テイクアウトで',noteJa:'「テイクアウトで」とも言えます'},
+      {jp:'Wi-Fiはありますか？',reading:'ワイファイはありますか？',romaji:'Waifai wa arimasu ka?',en:'Do you have Wi-Fi?',enKana:'ドゥー・ユー・ハブ・ワイファイ？'},
+      {jp:'コンセントはありますか？',reading:'コンセントはありますか？',romaji:'Konsento wa arimasu ka?',en:'Is there a power outlet?',enKana:'イズ・ゼア・ア・パワー・アウトレット？',note:'Essential for café work!',noteJa:'カフェで仕事するなら必須！'},
+      {jp:'砂糖なしでお願いします',reading:'さとうなしでおねがいします',romaji:'Satō nashi de onegai shimasu',en:'Without sugar, please',enKana:'ウィズアウト・シュガー、プリーズ'},
+      {jp:'メニューをください',reading:'メニューをください',romaji:'Menyū o kudasai',en:'The menu, please',enKana:'ザ・メニュー、プリーズ'},
+      {jp:'静かな席はありますか？',reading:'しずかなせきはありますか？',romaji:'Shizuka na seki wa arimasu ka?',en:'Do you have a quiet seat?',enKana:'ドゥー・ユー・ハブ・ア・クワイエット・シート？'},
+      {jp:'トイレはどこですか？',reading:'トイレはどこですか？',romaji:'Toire wa doko desu ka?',en:'Where is the restroom?',enKana:'ウェア・イズ・ザ・レストルーム？'},
+      {jp:'カードで払えますか？',reading:'カードではらえますか？',romaji:'Kādo de haraemasu ka?',en:'Can I pay by card?',enKana:'キャン・アイ・ペイ・バイ・カード？'},
+      {jp:'おすすめのケーキは何ですか？',reading:'おすすめのケーキはなんですか？',romaji:'Osusume no kēki wa nan desu ka?',en:'Which cake do you recommend?',enKana:'ウィッチ・ケーキ・ドゥー・ユー・レコメンド？'},
     ]
   },
   {id:'train',name:'Train Station',nameJp:'駅',emoji:'🚃',accent:'#4ecdc4',
     words:[
-      {jp:'切符',reading:'きっぷ',romaji:'kippu',en:'Ticket',type:'kanji'},
-      {jp:'改札',reading:'かいさつ',romaji:'kaisatsu',en:'Ticket gate',type:'kanji'},
-      {jp:'ホーム',reading:'ホーム',romaji:'hōmu',en:'Platform',type:'katakana'},
-      {jp:'出口',reading:'でぐち',romaji:'deguchi',en:'Exit',type:'kanji'},
-      {jp:'入口',reading:'いりぐち',romaji:'iriguchi',en:'Entrance',type:'kanji'},
-      {jp:'乗り換え',reading:'のりかえ',romaji:'norikae',en:'Transfer',type:'kanji'},
-      {jp:'終電',reading:'しゅうでん',romaji:'shūden',en:'Last train',type:'kanji'},
-      {jp:'各駅停車',reading:'かくえきていしゃ',romaji:'kakueki teisha',en:'Local train (all stops)',type:'kanji'},
-      {jp:'急行',reading:'きゅうこう',romaji:'kyūkō',en:'Express train',type:'kanji'},
-      {jp:'特急',reading:'とっきゅう',romaji:'tokkyū',en:'Limited express',type:'kanji'},
-      {jp:'片道',reading:'かたみち',romaji:'katamichi',en:'One way',type:'kanji'},
-      {jp:'往復',reading:'おうふく',romaji:'ōfuku',en:'Round trip',type:'kanji'},
-      {jp:'遅延',reading:'ちえん',romaji:'chien',en:'Delay',type:'kanji'},
-      {jp:'指定席',reading:'していせき',romaji:'shiteiseki',en:'Reserved seat',type:'kanji'},
-      {jp:'自由席',reading:'じゆうせき',romaji:'jiyūseki',en:'Non-reserved seat',type:'kanji'},
-      {jp:'電車',reading:'でんしゃ',romaji:'densha',en:'Train',type:'kanji'},
-      {jp:'地下鉄',reading:'ちかてつ',romaji:'chikatetsu',en:'Subway',type:'kanji'},
-      {jp:'定期券',reading:'ていきけん',romaji:'teikiken',en:'Commuter pass',type:'kanji'},
-      {jp:'券売機',reading:'けんばいき',romaji:'kenbaiki',en:'Ticket machine',type:'kanji'},
-      {jp:'到着',reading:'とうちゃく',romaji:'tōchaku',en:'Arrival',type:'kanji'},
-      {jp:'出発',reading:'しゅっぱつ',romaji:'shuppatsu',en:'Departure',type:'kanji'},
-      {jp:'快速',reading:'かいそく',romaji:'kaisoku',en:'Rapid (train)',type:'kanji'},
+      {jp:'切符',reading:'きっぷ',romaji:'kippu',en:'Ticket',type:'kanji',enKana:'チケット'},
+      {jp:'改札',reading:'かいさつ',romaji:'kaisatsu',en:'Ticket gate',type:'kanji',enKana:'チケットゲート'},
+      {jp:'ホーム',reading:'ホーム',romaji:'hōmu',en:'Platform',type:'katakana',enKana:'プラットフォーム'},
+      {jp:'出口',reading:'でぐち',romaji:'deguchi',en:'Exit',type:'kanji',enKana:'エグジット'},
+      {jp:'入口',reading:'いりぐち',romaji:'iriguchi',en:'Entrance',type:'kanji',enKana:'エントランス'},
+      {jp:'乗り換え',reading:'のりかえ',romaji:'norikae',en:'Transfer',type:'kanji',enKana:'トランスファー'},
+      {jp:'終電',reading:'しゅうでん',romaji:'shūden',en:'Last train',type:'kanji',enKana:'ラストトレイン'},
+      {jp:'各駅停車',reading:'かくえきていしゃ',romaji:'kakueki teisha',en:'Local train (all stops)',type:'kanji',enSay:'A local train',enKana:'ア・ローカル・トレイン'},
+      {jp:'急行',reading:'きゅうこう',romaji:'kyūkō',en:'Express train',type:'kanji',enKana:'エクスプレス・トレイン'},
+      {jp:'特急',reading:'とっきゅう',romaji:'tokkyū',en:'Limited express',type:'kanji',enKana:'リミテッド・エクスプレス'},
+      {jp:'片道',reading:'かたみち',romaji:'katamichi',en:'One way',type:'kanji',enKana:'ワンウェイ'},
+      {jp:'往復',reading:'おうふく',romaji:'ōfuku',en:'Round trip',type:'kanji',enKana:'ラウンドトリップ'},
+      {jp:'遅延',reading:'ちえん',romaji:'chien',en:'Delay',type:'kanji',enKana:'ディレイ'},
+      {jp:'指定席',reading:'していせき',romaji:'shiteiseki',en:'Reserved seat',type:'kanji',enKana:'リザーブド・シート'},
+      {jp:'自由席',reading:'じゆうせき',romaji:'jiyūseki',en:'Non-reserved seat',type:'kanji',enKana:'ノンリザーブド・シート'},
+      {jp:'電車',reading:'でんしゃ',romaji:'densha',en:'Train',type:'kanji',enKana:'トレイン'},
+      {jp:'地下鉄',reading:'ちかてつ',romaji:'chikatetsu',en:'Subway',type:'kanji',enKana:'サブウェイ'},
+      {jp:'定期券',reading:'ていきけん',romaji:'teikiken',en:'Commuter pass',type:'kanji',enKana:'コミューター・パス'},
+      {jp:'券売機',reading:'けんばいき',romaji:'kenbaiki',en:'Ticket machine',type:'kanji',enKana:'チケットマシン'},
+      {jp:'到着',reading:'とうちゃく',romaji:'tōchaku',en:'Arrival',type:'kanji',enKana:'アライバル'},
+      {jp:'出発',reading:'しゅっぱつ',romaji:'shuppatsu',en:'Departure',type:'kanji',enKana:'デパーチャー'},
+      {jp:'快速',reading:'かいそく',romaji:'kaisoku',en:'Rapid (train)',type:'kanji',enSay:'A rapid train',enKana:'ア・ラピッド・トレイン'},
     ],
     sentences:[
-      {jp:'すみません、〇〇駅はどこですか？',reading:'すみません、〇〇えきはどこですか？',romaji:'Sumimasen, ○○ eki wa doko desu ka?',en:'Excuse me, where is ○○ station?'},
-      {jp:'この電車は〇〇に止まりますか？',reading:'このでんしゃは〇〇にとまりますか？',romaji:'Kono densha wa ○○ ni tomarimasu ka?',en:'Does this train stop at ○○?'},
-      {jp:'終電は何時ですか？',reading:'しゅうでんはなんじですか？',romaji:'Shūden wa nanji desu ka?',en:'What time is the last train?',note:'Very important on nights out!'},
-      {jp:'乗り換えはどこですか？',reading:'のりかえはどこですか？',romaji:'Norikae wa doko desu ka?',en:'Where do I transfer?'},
-      {jp:'次の駅で降ります',reading:'つぎのえきでおります',romaji:'Tsugi no eki de orimasu',en:"I'll get off at the next station"},
-      {jp:'〇〇まで行きたいです',reading:'〇〇までいきたいです',romaji:'○○ made ikitai desu',en:'I want to go to ○○'},
-      {jp:'切符はどこで買えますか？',reading:'きっぷはどこでかえますか？',romaji:'Kippu wa doko de kaemasu ka?',en:'Where can I buy a ticket?'},
-      {jp:'この電車は渋谷に行きますか？',reading:'このでんしゃはしぶやにいきますか？',romaji:'Kono densha wa Shibuya ni ikimasu ka?',en:'Does this train go to Shibuya?'},
-      {jp:'次の電車は何時ですか？',reading:'つぎのでんしゃはなんじですか？',romaji:'Tsugi no densha wa nanji desu ka?',en:'What time is the next train?'},
-      {jp:'山手線はどこですか？',reading:'やまのてせんはどこですか？',romaji:'Yamanote-sen wa doko desu ka?',en:'Where is the Yamanote Line?'},
-      {jp:'切符をなくしました',reading:'きっぷをなくしました',romaji:'Kippu o nakushimashita',en:'I lost my ticket'},
+      {jp:'すみません、〇〇駅はどこですか？',reading:'すみません、〇〇えきはどこですか？',romaji:'Sumimasen, ○○ eki wa doko desu ka?',en:'Excuse me, where is ○○ station?',enKana:'エクスキューズ・ミー、ウェア・イズ・○○・ステーション？'},
+      {jp:'この電車は〇〇に止まりますか？',reading:'このでんしゃは〇〇にとまりますか？',romaji:'Kono densha wa ○○ ni tomarimasu ka?',en:'Does this train stop at ○○?',enKana:'ダズ・ディス・トレイン・ストップ・アット・○○？'},
+      {jp:'終電は何時ですか？',reading:'しゅうでんはなんじですか？',romaji:'Shūden wa nanji desu ka?',en:'What time is the last train?',enKana:'ワット・タイム・イズ・ザ・ラストトレイン？',note:'Very important on nights out!',noteJa:'夜遅くなるときは特に大事です！'},
+      {jp:'乗り換えはどこですか？',reading:'のりかえはどこですか？',romaji:'Norikae wa doko desu ka?',en:'Where do I transfer?',enKana:'ウェア・ドゥー・アイ・トランスファー？'},
+      {jp:'次の駅で降ります',reading:'つぎのえきでおります',romaji:'Tsugi no eki de orimasu',en:"I'll get off at the next station",enKana:'アイル・ゲット・オフ・アット・ザ・ネクスト・ステーション'},
+      {jp:'〇〇まで行きたいです',reading:'〇〇までいきたいです',romaji:'○○ made ikitai desu',en:'I want to go to ○○',enKana:'アイ・ウォント・トゥー・ゴー・トゥー・○○'},
+      {jp:'切符はどこで買えますか？',reading:'きっぷはどこでかえますか？',romaji:'Kippu wa doko de kaemasu ka?',en:'Where can I buy a ticket?',enKana:'ウェア・キャン・アイ・バイ・ア・チケット？'},
+      {jp:'この電車は渋谷に行きますか？',reading:'このでんしゃはしぶやにいきますか？',romaji:'Kono densha wa Shibuya ni ikimasu ka?',en:'Does this train go to Shibuya?',enKana:'ダズ・ディス・トレイン・ゴー・トゥー・シブヤ？'},
+      {jp:'次の電車は何時ですか？',reading:'つぎのでんしゃはなんじですか？',romaji:'Tsugi no densha wa nanji desu ka?',en:'What time is the next train?',enKana:'ワット・タイム・イズ・ザ・ネクスト・トレイン？'},
+      {jp:'山手線はどこですか？',reading:'やまのてせんはどこですか？',romaji:'Yamanote-sen wa doko desu ka?',en:'Where is the Yamanote Line?',enKana:'ウェア・イズ・ザ・ヤマノテ・ライン？'},
+      {jp:'切符をなくしました',reading:'きっぷをなくしました',romaji:'Kippu o nakushimashita',en:'I lost my ticket',enKana:'アイ・ロスト・マイ・チケット'},
     ]
   },
   {id:'hotel',name:'Hotel',nameJp:'ホテル',emoji:'🏨',accent:'#b8a9e8',
     words:[
-      {jp:'チェックイン',reading:'チェックイン',romaji:'chekkuin',en:'Check-in',type:'katakana'},
-      {jp:'チェックアウト',reading:'チェックアウト',romaji:'chekkuauto',en:'Check-out',type:'katakana'},
-      {jp:'部屋',reading:'へや',romaji:'heya',en:'Room',type:'kanji'},
-      {jp:'鍵',reading:'かぎ',romaji:'kagi',en:'Key',type:'kanji'},
-      {jp:'荷物',reading:'にもつ',romaji:'nimotsu',en:'Luggage',type:'kanji'},
-      {jp:'朝食',reading:'ちょうしょく',romaji:'chōshoku',en:'Breakfast',type:'kanji'},
-      {jp:'タオル',reading:'タオル',romaji:'taoru',en:'Towel',type:'katakana'},
-      {jp:'禁煙',reading:'きんえん',romaji:"kin'en",en:'Non-smoking',type:'kanji'},
-      {jp:'エレベーター',reading:'エレベーター',romaji:'erebētā',en:'Elevator',type:'katakana'},
-      {jp:'フロント',reading:'フロント',romaji:'furonto',en:'Front desk',type:'katakana'},
-      {jp:'宿泊',reading:'しゅくはく',romaji:'shukuhaku',en:'Lodging / a stay',type:'kanji'},
-      {jp:'ベッド',reading:'ベッド',romaji:'beddo',en:'Bed',type:'katakana'},
-      {jp:'シャンプー',reading:'シャンプー',romaji:'shanpū',en:'Shampoo',type:'katakana'},
-      {jp:'エアコン',reading:'エアコン',romaji:'eakon',en:'Air conditioner',type:'katakana'},
-      {jp:'石鹸',reading:'せっけん',romaji:'sekken',en:'Soap',type:'kanji'},
-      {jp:'駐車場',reading:'ちゅうしゃじょう',romaji:'chūshajō',en:'Parking lot',type:'kanji'},
+      {jp:'チェックイン',reading:'チェックイン',romaji:'chekkuin',en:'Check-in',type:'katakana',enKana:'チェックイン'},
+      {jp:'チェックアウト',reading:'チェックアウト',romaji:'chekkuauto',en:'Check-out',type:'katakana',enKana:'チェックアウト'},
+      {jp:'部屋',reading:'へや',romaji:'heya',en:'Room',type:'kanji',enKana:'ルーム'},
+      {jp:'鍵',reading:'かぎ',romaji:'kagi',en:'Key',type:'kanji',enKana:'キー'},
+      {jp:'荷物',reading:'にもつ',romaji:'nimotsu',en:'Luggage',type:'kanji',enKana:'ラゲージ'},
+      {jp:'朝食',reading:'ちょうしょく',romaji:'chōshoku',en:'Breakfast',type:'kanji',enKana:'ブレックファスト'},
+      {jp:'タオル',reading:'タオル',romaji:'taoru',en:'Towel',type:'katakana',enKana:'タオル'},
+      {jp:'禁煙',reading:'きんえん',romaji:"kin'en",en:'Non-smoking',type:'kanji',enKana:'ノンスモーキング'},
+      {jp:'エレベーター',reading:'エレベーター',romaji:'erebētā',en:'Elevator',type:'katakana',enKana:'エレベーター'},
+      {jp:'フロント',reading:'フロント',romaji:'furonto',en:'Front desk',type:'katakana',enKana:'フロントデスク'},
+      {jp:'宿泊',reading:'しゅくはく',romaji:'shukuhaku',en:'Lodging / a stay',type:'kanji',enSay:'A stay',enKana:'ア・ステイ'},
+      {jp:'ベッド',reading:'ベッド',romaji:'beddo',en:'Bed',type:'katakana',enKana:'ベッド'},
+      {jp:'シャンプー',reading:'シャンプー',romaji:'shanpū',en:'Shampoo',type:'katakana',enKana:'シャンプー'},
+      {jp:'エアコン',reading:'エアコン',romaji:'eakon',en:'Air conditioner',type:'katakana',enKana:'エア・コンディショナー'},
+      {jp:'石鹸',reading:'せっけん',romaji:'sekken',en:'Soap',type:'kanji',enKana:'ソープ'},
+      {jp:'駐車場',reading:'ちゅうしゃじょう',romaji:'chūshajō',en:'Parking lot',type:'kanji',enKana:'パーキングロット'},
     ],
     sentences:[
-      {jp:'チェックインをお願いします',reading:'チェックインをおねがいします',romaji:'Chekkuin o onegai shimasu',en:"I'd like to check in",note:'Have reservation confirmation ready'},
-      {jp:'荷物を預かってもらえますか？',reading:'にもつをあずかってもらえますか？',romaji:'Nimotsu o azukatte moraemasu ka?',en:'Could you keep my luggage?',note:'Great for early arrival / late departure'},
-      {jp:'Wi-Fiのパスワードを教えてください',reading:'ワイファイのパスワードをおしえてください',romaji:'Waifai no pasuwādo o oshiete kudasai',en:'Please tell me the Wi-Fi password'},
-      {jp:'もう一泊お願いできますか？',reading:'もういっぱくおねがいできますか？',romaji:'Mō ippaku onegai dekimasu ka?',en:'Can I stay one more night?'},
-      {jp:'タクシーを呼んでもらえますか？',reading:'タクシーをよんでもらえますか？',romaji:'Takushī o yonde moraemasu ka?',en:'Could you call a taxi for me?'},
-      {jp:'部屋の鍵をなくしました',reading:'へやのかぎをなくしました',romaji:'Heya no kagi o nakushimashita',en:'I lost my room key'},
-      {jp:'タオルをもう一枚ください',reading:'タオルをもういちまいください',romaji:'Taoru o mō ichimai kudasai',en:'One more towel, please'},
-      {jp:'チェックアウトは何時ですか？',reading:'チェックアウトはなんじですか？',romaji:'Chekkuauto wa nanji desu ka?',en:'What time is checkout?'},
-      {jp:'静かな部屋はありますか？',reading:'しずかなへやはありますか？',romaji:'Shizuka na heya wa arimasu ka?',en:'Do you have a quieter room?'},
-      {jp:'朝食は何時からですか？',reading:'ちょうしょくはなんじからですか？',romaji:'Chōshoku wa nanji kara desu ka?',en:'What time does breakfast start?'},
+      {jp:'チェックインをお願いします',reading:'チェックインをおねがいします',romaji:'Chekkuin o onegai shimasu',en:"I'd like to check in",enKana:'アイド・ライク・トゥー・チェックイン',note:'Have reservation confirmation ready',noteJa:'予約確認をすぐ出せるようにしておきましょう'},
+      {jp:'荷物を預かってもらえますか？',reading:'にもつをあずかってもらえますか？',romaji:'Nimotsu o azukatte moraemasu ka?',en:'Could you keep my luggage?',enKana:'クッド・ユー・キープ・マイ・ラゲージ？',note:'Great for early arrival / late departure',noteJa:'早めの到着や遅い出発のときに便利です'},
+      {jp:'Wi-Fiのパスワードを教えてください',reading:'ワイファイのパスワードをおしえてください',romaji:'Waifai no pasuwādo o oshiete kudasai',en:'Please tell me the Wi-Fi password',enKana:'プリーズ・テル・ミー・ザ・ワイファイ・パスワード'},
+      {jp:'もう一泊お願いできますか？',reading:'もういっぱくおねがいできますか？',romaji:'Mō ippaku onegai dekimasu ka?',en:'Can I stay one more night?',enKana:'キャン・アイ・ステイ・ワン・モア・ナイト？'},
+      {jp:'タクシーを呼んでもらえますか？',reading:'タクシーをよんでもらえますか？',romaji:'Takushī o yonde moraemasu ka?',en:'Could you call a taxi for me?',enKana:'クッド・ユー・コール・ア・タクシー・フォー・ミー？'},
+      {jp:'部屋の鍵をなくしました',reading:'へやのかぎをなくしました',romaji:'Heya no kagi o nakushimashita',en:'I lost my room key',enKana:'アイ・ロスト・マイ・ルームキー'},
+      {jp:'タオルをもう一枚ください',reading:'タオルをもういちまいください',romaji:'Taoru o mō ichimai kudasai',en:'One more towel, please',enKana:'ワン・モア・タオル、プリーズ'},
+      {jp:'チェックアウトは何時ですか？',reading:'チェックアウトはなんじですか？',romaji:'Chekkuauto wa nanji desu ka?',en:'What time is checkout?',enKana:'ワット・タイム・イズ・チェックアウト？'},
+      {jp:'静かな部屋はありますか？',reading:'しずかなへやはありますか？',romaji:'Shizuka na heya wa arimasu ka?',en:'Do you have a quieter room?',enKana:'ドゥー・ユー・ハブ・ア・クワイエター・ルーム？'},
+      {jp:'朝食は何時からですか？',reading:'ちょうしょくはなんじからですか？',romaji:'Chōshoku wa nanji kara desu ka?',en:'What time does breakfast start?',enKana:'ワット・タイム・ダズ・ブレックファスト・スタート？'},
     ]
   },
   {id:'shopping',name:'Shopping',nameJp:'買い物',emoji:'🛍️',accent:'#ff6b6b',
     words:[
-      {jp:'値段',reading:'ねだん',romaji:'nedan',en:'Price',type:'kanji'},
-      {jp:'試着',reading:'しちゃく',romaji:'shichaku',en:'Fitting / trying on',type:'kanji'},
-      {jp:'サイズ',reading:'サイズ',romaji:'saizu',en:'Size',type:'katakana'},
-      {jp:'色',reading:'いろ',romaji:'iro',en:'Color',type:'kanji'},
-      {jp:'免税',reading:'めんぜい',romaji:'menzei',en:'Tax-free',type:'kanji'},
-      {jp:'現金',reading:'げんきん',romaji:'genkin',en:'Cash',type:'kanji'},
-      {jp:'クレジットカード',reading:'クレジットカード',romaji:'kurejitto kādo',en:'Credit card',type:'katakana'},
-      {jp:'セール',reading:'セール',romaji:'sēru',en:'Sale',type:'katakana'},
-      {jp:'半額',reading:'はんがく',romaji:'hangaku',en:'Half price',type:'kanji'},
-      {jp:'割引',reading:'わりびき',romaji:'waribiki',en:'Discount',type:'kanji'},
-      {jp:'安い',reading:'やすい',romaji:'yasui',en:'Inexpensive / cheap',type:'kanji'},
-      {jp:'高い',reading:'たかい',romaji:'takai',en:'Expensive',type:'kanji'},
-      {jp:'新しい',reading:'あたらしい',romaji:'atarashii',en:'New',type:'kanji'},
-      {jp:'大きい',reading:'おおきい',romaji:'ōkii',en:'Big',type:'kanji'},
-      {jp:'小さい',reading:'ちいさい',romaji:'chīsai',en:'Small',type:'kanji'},
-      {jp:'贈り物',reading:'おくりもの',romaji:'okurimono',en:'Gift',type:'kanji'},
-      {jp:'包装',reading:'ほうそう',romaji:'hōsō',en:'Gift wrapping',type:'kanji'},
+      {jp:'値段',reading:'ねだん',romaji:'nedan',en:'Price',type:'kanji',enKana:'プライス'},
+      {jp:'試着',reading:'しちゃく',romaji:'shichaku',en:'Fitting / trying on',type:'kanji',enSay:'Trying it on',enKana:'トライング・イット・オン'},
+      {jp:'サイズ',reading:'サイズ',romaji:'saizu',en:'Size',type:'katakana',enKana:'サイズ'},
+      {jp:'色',reading:'いろ',romaji:'iro',en:'Color',type:'kanji',enKana:'カラー'},
+      {jp:'免税',reading:'めんぜい',romaji:'menzei',en:'Tax-free',type:'kanji',enKana:'タックスフリー'},
+      {jp:'現金',reading:'げんきん',romaji:'genkin',en:'Cash',type:'kanji',enKana:'キャッシュ'},
+      {jp:'クレジットカード',reading:'クレジットカード',romaji:'kurejitto kādo',en:'Credit card',type:'katakana',enKana:'クレジットカード'},
+      {jp:'セール',reading:'セール',romaji:'sēru',en:'Sale',type:'katakana',enKana:'セール'},
+      {jp:'半額',reading:'はんがく',romaji:'hangaku',en:'Half price',type:'kanji',enKana:'ハーフプライス'},
+      {jp:'割引',reading:'わりびき',romaji:'waribiki',en:'Discount',type:'kanji',enKana:'ディスカウント'},
+      {jp:'安い',reading:'やすい',romaji:'yasui',en:'Inexpensive / cheap',type:'kanji',enSay:'Cheap',enKana:'チープ'},
+      {jp:'高い',reading:'たかい',romaji:'takai',en:'Expensive',type:'kanji',enKana:'エクスペンシブ'},
+      {jp:'新しい',reading:'あたらしい',romaji:'atarashii',en:'New',type:'kanji',enKana:'ニュー'},
+      {jp:'大きい',reading:'おおきい',romaji:'ōkii',en:'Big',type:'kanji',enKana:'ビッグ'},
+      {jp:'小さい',reading:'ちいさい',romaji:'chīsai',en:'Small',type:'kanji',enKana:'スモール'},
+      {jp:'贈り物',reading:'おくりもの',romaji:'okurimono',en:'Gift',type:'kanji',enKana:'ギフト'},
+      {jp:'包装',reading:'ほうそう',romaji:'hōsō',en:'Gift wrapping',type:'kanji',enKana:'ギフトラッピング'},
     ],
     sentences:[
-      {jp:'これはいくらですか？',reading:'これはいくらですか？',romaji:'Kore wa ikura desu ka?',en:'How much is this?'},
-      {jp:'試着してもいいですか？',reading:'しちゃくしてもいいですか？',romaji:'Shichaku shite mo ii desu ka?',en:'May I try this on?'},
-      {jp:'もう少し小さいのはありますか？',reading:'もうすこしちいさいのはありますか？',romaji:'Mō sukoshi chīsai no wa arimasu ka?',en:'Do you have a smaller one?',note:'大きい (ōkii) = bigger'},
-      {jp:'免税になりますか？',reading:'めんぜいになりますか？',romaji:'Menzei ni narimasu ka?',en:'Is this tax-free?',note:'Need passport, usually ¥5,000+ purchase'},
-      {jp:'見ているだけです',reading:'みているだけです',romaji:'Mite iru dake desu',en:"I'm just looking",note:'Polite way to decline help'},
-      {jp:'他の色はありますか？',reading:'ほかのいろはありますか？',romaji:'Hoka no iro wa arimasu ka?',en:'Do you have other colors?'},
-      {jp:'包装をお願いします',reading:'ほうそうをおねがいします',romaji:'Hōsō o onegai shimasu',en:'Could you gift-wrap this, please?'},
-      {jp:'現金で払います',reading:'げんきんではらいます',romaji:'Genkin de haraimasu',en:"I'll pay in cash"},
-      {jp:'これは高すぎます',reading:'これはたかすぎます',romaji:'Kore wa takasugimasu',en:'This is too expensive'},
-      {jp:'袋に入れてください',reading:'ふくろにいれてください',romaji:'Fukuro ni irete kudasai',en:'Please put it in a bag'},
-      {jp:'ポイントカードを作りたいです',reading:'ポイントカードをつくりたいです',romaji:'Pointo kādo o tsukuritai desu',en:"I'd like to get a point card"},
+      {jp:'これはいくらですか？',reading:'これはいくらですか？',romaji:'Kore wa ikura desu ka?',en:'How much is this?',enKana:'ハウマッチ・イズ・ディス？'},
+      {jp:'試着してもいいですか？',reading:'しちゃくしてもいいですか？',romaji:'Shichaku shite mo ii desu ka?',en:'May I try this on?',enKana:'メイ・アイ・トライ・ディス・オン？'},
+      {jp:'もう少し小さいのはありますか？',reading:'もうすこしちいさいのはありますか？',romaji:'Mō sukoshi chīsai no wa arimasu ka?',en:'Do you have a smaller one?',enKana:'ドゥー・ユー・ハブ・ア・スモーラー・ワン？',note:'大きい (ōkii) = bigger',noteJa:'「大きい」は bigger です'},
+      {jp:'免税になりますか？',reading:'めんぜいになりますか？',romaji:'Menzei ni narimasu ka?',en:'Is this tax-free?',enKana:'イズ・ディス・タックスフリー？',note:'Need passport, usually ¥5,000+ purchase',noteJa:'パスポートが必要です。通常5,000円以上の購入で'},
+      {jp:'見ているだけです',reading:'みているだけです',romaji:'Mite iru dake desu',en:"I'm just looking",enKana:'アイム・ジャスト・ルッキング',note:'Polite way to decline help',noteJa:'店員を丁寧に断る言い方です'},
+      {jp:'他の色はありますか？',reading:'ほかのいろはありますか？',romaji:'Hoka no iro wa arimasu ka?',en:'Do you have other colors?',enKana:'ドゥー・ユー・ハブ・アザー・カラーズ？'},
+      {jp:'包装をお願いします',reading:'ほうそうをおねがいします',romaji:'Hōsō o onegai shimasu',en:'Could you gift-wrap this, please?',enKana:'クッド・ユー・ギフトラップ・ディス、プリーズ？'},
+      {jp:'現金で払います',reading:'げんきんではらいます',romaji:'Genkin de haraimasu',en:"I'll pay in cash",enKana:'アイル・ペイ・イン・キャッシュ'},
+      {jp:'これは高すぎます',reading:'これはたかすぎます',romaji:'Kore wa takasugimasu',en:'This is too expensive',enKana:'ディス・イズ・トゥー・エクスペンシブ'},
+      {jp:'袋に入れてください',reading:'ふくろにいれてください',romaji:'Fukuro ni irete kudasai',en:'Please put it in a bag',enKana:'プリーズ・プット・イット・イン・ア・バッグ'},
+      {jp:'ポイントカードを作りたいです',reading:'ポイントカードをつくりたいです',romaji:'Pointo kādo o tsukuritai desu',en:"I'd like to get a point card",enKana:'アイド・ライク・トゥー・ゲット・ア・ポイントカード'},
     ]
   },
   {id:'greetings',name:'Greetings',nameJp:'挨拶',emoji:'🙇',accent:'#7ddfbe',
     words:[
-      {jp:'おはようございます',reading:'おはようございます',romaji:'ohayō gozaimasu',en:'Good morning',type:'hiragana'},
-      {jp:'こんにちは',reading:'こんにちは',romaji:'konnichiwa',en:'Hello / Good afternoon',type:'hiragana'},
-      {jp:'こんばんは',reading:'こんばんは',romaji:'konbanwa',en:'Good evening',type:'hiragana'},
-      {jp:'ありがとうございます',reading:'ありがとうございます',romaji:'arigatō gozaimasu',en:'Thank you very much',type:'hiragana'},
-      {jp:'すみません',reading:'すみません',romaji:'sumimasen',en:'Excuse me / Sorry',type:'hiragana'},
-      {jp:'お願いします',reading:'おねがいします',romaji:'onegai shimasu',en:'Please',type:'hiragana'},
-      {jp:'大丈夫',reading:'だいじょうぶ',romaji:'daijōbu',en:"It's okay / I'm fine",type:'kanji'},
-      {jp:'お疲れ様です',reading:'おつかれさまです',romaji:'otsukaresama desu',en:'Thanks for your hard work',type:'kanji',note:'Used leaving work or greeting colleagues'},
-      {jp:'いただきます',reading:'いただきます',romaji:'itadakimasu',en:'Said before eating',type:'hiragana'},
-      {jp:'ごちそうさまでした',reading:'ごちそうさまでした',romaji:'gochisōsama deshita',en:'Thanks for the meal (after eating)',type:'hiragana'},
-      {jp:'お先に失礼します',reading:'おさきにしつれいします',romaji:'osaki ni shitsurei shimasu',en:'Excuse me for leaving first',type:'kanji',note:'When leaving before colleagues'},
-      {jp:'お邪魔します',reading:'おじゃまします',romaji:'ojama shimasu',en:'Pardon the intrusion',type:'kanji',note:"When entering someone's home"},
-      {jp:'さようなら',reading:'さようなら',romaji:'sayōnara',en:'Goodbye',type:'hiragana'},
-      {jp:'また明日',reading:'またあした',romaji:'mata ashita',en:'See you tomorrow',type:'kanji'},
-      {jp:'おやすみなさい',reading:'おやすみなさい',romaji:'oyasuminasai',en:'Good night',type:'hiragana'},
-      {jp:'ようこそ',reading:'ようこそ',romaji:'yōkoso',en:'Welcome',type:'hiragana'},
-      {jp:'どうぞ',reading:'どうぞ',romaji:'dōzo',en:'Please / here you go / go ahead',type:'hiragana'},
+      {jp:'おはようございます',reading:'おはようございます',romaji:'ohayō gozaimasu',en:'Good morning',type:'hiragana',enKana:'グッドモーニング'},
+      {jp:'こんにちは',reading:'こんにちは',romaji:'konnichiwa',en:'Hello / Good afternoon',type:'hiragana',enSay:'Hello',enKana:'ハロー'},
+      {jp:'こんばんは',reading:'こんばんは',romaji:'konbanwa',en:'Good evening',type:'hiragana',enKana:'グッドイブニング'},
+      {jp:'ありがとうございます',reading:'ありがとうございます',romaji:'arigatō gozaimasu',en:'Thank you very much',type:'hiragana',enKana:'サンキュー・ベリーマッチ'},
+      {jp:'すみません',reading:'すみません',romaji:'sumimasen',en:'Excuse me / Sorry',type:'hiragana',enSay:'Excuse me',enKana:'エクスキューズ・ミー'},
+      {jp:'お願いします',reading:'おねがいします',romaji:'onegai shimasu',en:'Please',type:'hiragana',enKana:'プリーズ'},
+      {jp:'大丈夫',reading:'だいじょうぶ',romaji:'daijōbu',en:"It's okay / I'm fine",type:'kanji',enSay:"I'm fine",enKana:'アイム・ファイン'},
+      {jp:'お疲れ様です',reading:'おつかれさまです',romaji:'otsukaresama desu',en:'Thanks for your hard work',type:'kanji',enKana:'サンクス・フォー・ユア・ハードワーク',note:'Used leaving work or greeting colleagues',noteJa:'仕事を終わるときや同僚へのあいさつに使います'},
+      {jp:'いただきます',reading:'いただきます',romaji:'itadakimasu',en:'Said before eating',type:'hiragana',enSay:"Let's eat",enKana:'レッツ・イート'},
+      {jp:'ごちそうさまでした',reading:'ごちそうさまでした',romaji:'gochisōsama deshita',en:'Thanks for the meal (after eating)',type:'hiragana',enSay:'Thank you for the meal',enKana:'サンキュー・フォー・ザ・ミール'},
+      {jp:'お先に失礼します',reading:'おさきにしつれいします',romaji:'osaki ni shitsurei shimasu',en:'Excuse me for leaving first',type:'kanji',enSay:"I'll be leaving now",enKana:'アイル・ビー・リービング・ナウ',note:'When leaving before colleagues',noteJa:'同僚より先に帰るときに使います'},
+      {jp:'お邪魔します',reading:'おじゃまします',romaji:'ojama shimasu',en:'Pardon the intrusion',type:'kanji',enSay:'Excuse me for coming in',enKana:'エクスキューズ・ミー・フォー・カミング・イン',note:"When entering someone's home",noteJa:'誰かの家に入るときに使います'},
+      {jp:'さようなら',reading:'さようなら',romaji:'sayōnara',en:'Goodbye',type:'hiragana',enKana:'グッドバイ'},
+      {jp:'また明日',reading:'またあした',romaji:'mata ashita',en:'See you tomorrow',type:'kanji',enKana:'シー・ユー・トゥモロー'},
+      {jp:'おやすみなさい',reading:'おやすみなさい',romaji:'oyasuminasai',en:'Good night',type:'hiragana',enKana:'グッドナイト'},
+      {jp:'ようこそ',reading:'ようこそ',romaji:'yōkoso',en:'Welcome',type:'hiragana',enKana:'ウェルカム'},
+      {jp:'どうぞ',reading:'どうぞ',romaji:'dōzo',en:'Please / here you go / go ahead',type:'hiragana',enSay:'Here you go',enKana:'ヒア・ユー・ゴー'},
     ],
     sentences:[
-      {jp:'はじめまして、〇〇です',reading:'はじめまして、〇〇です',romaji:'Hajimemashite, ○○ desu',en:"Nice to meet you, I'm ○○",note:'For first introductions'},
-      {jp:'日本語が少しだけ話せます',reading:'にほんごがすこしだけはなせます',romaji:'Nihongo ga sukoshi dake hanasemasu',en:'I can speak just a little Japanese',note:'People really appreciate the effort!'},
-      {jp:'英語は話せますか？',reading:'えいごははなせますか？',romaji:'Eigo wa hanasemasu ka?',en:'Do you speak English?'},
-      {jp:'もう一度言ってください',reading:'もういちどいってください',romaji:'Mō ichido itte kudasai',en:'Please say that one more time'},
-      {jp:'ゆっくり話してください',reading:'ゆっくりはなしてください',romaji:'Yukkuri hanashite kudasai',en:'Please speak slowly',note:'Very helpful!'},
-      {jp:'日本語でなんと言いますか？',reading:'にほんごでなんといいますか？',romaji:'Nihongo de nan to iimasu ka?',en:'How do you say it in Japanese?'},
-      {jp:'よろしくお願いします',reading:'よろしくおねがいします',romaji:'Yoroshiku onegai shimasu',en:'Nice to meet you / please treat me well',note:'Very common after はじめまして'},
-      {jp:'すみません、ちょっといいですか？',reading:'すみません、ちょっといいですか？',romaji:'Sumimasen, chotto ii desu ka?',en:'Excuse me, do you have a moment?'},
-      {jp:'おいしかったです',reading:'おいしかったです',romaji:'Oishikatta desu',en:'That was delicious'},
-      {jp:'また来ます',reading:'またきます',romaji:'Mata kimasu',en:"I'll come again"},
-      {jp:'お気をつけて',reading:'おきをつけて',romaji:'Oki o tsukete',en:'Take care / have a safe trip'},
+      {jp:'はじめまして、〇〇です',reading:'はじめまして、〇〇です',romaji:'Hajimemashite, ○○ desu',en:"Nice to meet you, I'm ○○",enKana:'ナイス・トゥー・ミート・ユー、アイム・○○',note:'For first introductions',noteJa:'初めてのあいさつで使います'},
+      {jp:'日本語が少しだけ話せます',reading:'にほんごがすこしだけはなせます',romaji:'Nihongo ga sukoshi dake hanasemasu',en:'I can speak just a little Japanese',enKana:'アイ・キャン・スピーク・ジャスト・ア・リトル・ジャパニーズ',note:'People really appreciate the effort!',noteJa:'一言あると、とても喜ばれます！'},
+      {jp:'英語は話せますか？',reading:'えいごははなせますか？',romaji:'Eigo wa hanasemasu ka?',en:'Do you speak English?',enKana:'ドゥー・ユー・スピーク・イングリッシュ？'},
+      {jp:'もう一度言ってください',reading:'もういちどいってください',romaji:'Mō ichido itte kudasai',en:'Please say that one more time',enKana:'プリーズ・セイ・ザット・ワン・モア・タイム'},
+      {jp:'ゆっくり話してください',reading:'ゆっくりはなしてください',romaji:'Yukkuri hanashite kudasai',en:'Please speak slowly',enKana:'プリーズ・スピーク・スロウリー',note:'Very helpful!',noteJa:'とても役立ちます！'},
+      {jp:'日本語でなんと言いますか？',reading:'にほんごでなんといいますか？',romaji:'Nihongo de nan to iimasu ka?',en:'How do you say it in Japanese?',enKana:'ハウ・ドゥー・ユー・セイ・イット・イン・ジャパニーズ？'},
+      {jp:'よろしくお願いします',reading:'よろしくおねがいします',romaji:'Yoroshiku onegai shimasu',en:'Nice to meet you / please treat me well',enSay:'Nice to meet you',enKana:'ナイス・トゥー・ミート・ユー',note:'Very common after はじめまして',noteJa:'「はじめまして」のあとによく使います'},
+      {jp:'すみません、ちょっといいですか？',reading:'すみません、ちょっといいですか？',romaji:'Sumimasen, chotto ii desu ka?',en:'Excuse me, do you have a moment?',enKana:'エクスキューズ・ミー、ドゥー・ユー・ハブ・ア・モーメント？'},
+      {jp:'おいしかったです',reading:'おいしかったです',romaji:'Oishikatta desu',en:'That was delicious',enKana:'ザット・ウォズ・デリシャス'},
+      {jp:'また来ます',reading:'またきます',romaji:'Mata kimasu',en:"I'll come again",enKana:'アイル・カム・アゲイン'},
+      {jp:'お気をつけて',reading:'おきをつけて',romaji:'Oki o tsukete',en:'Take care / have a safe trip',enSay:'Take care',enKana:'テイクケア'},
     ]
   },
   {id:'emergency',name:'Emergency',nameJp:'緊急',emoji:'🆘',accent:'#ff6b6b',
     words:[
-      {jp:'助けて',reading:'たすけて',romaji:'tasukete',en:'Help!',type:'kanji'},
-      {jp:'警察',reading:'けいさつ',romaji:'keisatsu',en:'Police',type:'kanji'},
-      {jp:'病院',reading:'びょういん',romaji:'byōin',en:'Hospital',type:'kanji'},
-      {jp:'薬',reading:'くすり',romaji:'kusuri',en:'Medicine',type:'kanji'},
-      {jp:'痛い',reading:'いたい',romaji:'itai',en:'It hurts / painful',type:'kanji'},
-      {jp:'救急車',reading:'きゅうきゅうしゃ',romaji:'kyūkyūsha',en:'Ambulance',type:'kanji'},
-      {jp:'交番',reading:'こうばん',romaji:'kōban',en:'Police box',type:'kanji',note:'Small local police stations everywhere'},
-      {jp:'火事',reading:'かじ',romaji:'kaji',en:'Fire',type:'kanji'},
-      {jp:'保険',reading:'ほけん',romaji:'hoken',en:'Insurance',type:'kanji'},
-      {jp:'大使館',reading:'たいしかん',romaji:'taishikan',en:'Embassy',type:'kanji'},
-      {jp:'財布',reading:'さいふ',romaji:'saifu',en:'Wallet',type:'kanji'},
-      {jp:'盗難',reading:'とうなん',romaji:'tōnan',en:'Theft',type:'kanji'},
-      {jp:'怪我',reading:'けが',romaji:'kega',en:'Injury',type:'kanji'},
+      {jp:'助けて',reading:'たすけて',romaji:'tasukete',en:'Help!',type:'kanji',enKana:'ヘルプ！'},
+      {jp:'警察',reading:'けいさつ',romaji:'keisatsu',en:'Police',type:'kanji',enKana:'ポリス'},
+      {jp:'病院',reading:'びょういん',romaji:'byōin',en:'Hospital',type:'kanji',enKana:'ホスピタル'},
+      {jp:'薬',reading:'くすり',romaji:'kusuri',en:'Medicine',type:'kanji',enKana:'メディスン'},
+      {jp:'痛い',reading:'いたい',romaji:'itai',en:'It hurts / painful',type:'kanji',enSay:'It hurts',enKana:'イット・ハーツ'},
+      {jp:'救急車',reading:'きゅうきゅうしゃ',romaji:'kyūkyūsha',en:'Ambulance',type:'kanji',enKana:'アンビュランス'},
+      {jp:'交番',reading:'こうばん',romaji:'kōban',en:'Police box',type:'kanji',enKana:'ポリスボックス',note:'Small local police stations everywhere',noteJa:'小さな交番があちこちにあります'},
+      {jp:'火事',reading:'かじ',romaji:'kaji',en:'Fire',type:'kanji',enKana:'ファイア'},
+      {jp:'保険',reading:'ほけん',romaji:'hoken',en:'Insurance',type:'kanji',enKana:'インシュランス'},
+      {jp:'大使館',reading:'たいしかん',romaji:'taishikan',en:'Embassy',type:'kanji',enKana:'エンバシー'},
+      {jp:'財布',reading:'さいふ',romaji:'saifu',en:'Wallet',type:'kanji',enKana:'ウォレット'},
+      {jp:'盗難',reading:'とうなん',romaji:'tōnan',en:'Theft',type:'kanji',enKana:'セフト'},
+      {jp:'怪我',reading:'けが',romaji:'kega',en:'Injury',type:'kanji',enKana:'インジュリー'},
     ],
     sentences:[
-      {jp:'具合が悪いです',reading:'ぐあいがわるいです',romaji:'Guai ga warui desu',en:"I'm not feeling well"},
-      {jp:'近くに病院はありますか？',reading:'ちかくにびょういんはありますか？',romaji:'Chikaku ni byōin wa arimasu ka?',en:'Is there a hospital nearby?',note:'Emergency: 119 | Police: 110'},
-      {jp:'道に迷いました',reading:'みちにまよいました',romaji:'Michi ni mayoimashita',en:"I'm lost"},
-      {jp:'パスポートをなくしました',reading:'パスポートをなくしました',romaji:'Pasupōto o nakushimashita',en:'I lost my passport',note:'Contact your embassy ASAP'},
-      {jp:'ここはどこですか？',reading:'ここはどこですか？',romaji:'Koko wa doko desu ka?',en:'Where am I?'},
-      {jp:'日本語がわかりません',reading:'にほんごがわかりません',romaji:'Nihongo ga wakarimasen',en:"I don't understand Japanese"},
-      {jp:'財布をなくしました',reading:'さいふをなくしました',romaji:'Saifu o nakushimashita',en:'I lost my wallet'},
-      {jp:'警察を呼んでください',reading:'けいさつをよんでください',romaji:'Keisatsu o yonde kudasai',en:'Please call the police'},
-      {jp:'誰かに電話してもらえますか？',reading:'だれかにでんわしてもらえますか？',romaji:'Dareka ni denwa shite moraemasu ka?',en:'Could you call someone for me?'},
-      {jp:'保険に入っています',reading:'ほけんにはいっています',romaji:'Hoken ni haitte imasu',en:'I have insurance'},
-      {jp:'大使館はどこですか？',reading:'たいしかんはどこですか？',romaji:'Taishikan wa doko desu ka?',en:'Where is the embassy?'},
+      {jp:'具合が悪いです',reading:'ぐあいがわるいです',romaji:'Guai ga warui desu',en:"I'm not feeling well",enKana:'アイム・ノット・フィーリング・ウェル'},
+      {jp:'近くに病院はありますか？',reading:'ちかくにびょういんはありますか？',romaji:'Chikaku ni byōin wa arimasu ka?',en:'Is there a hospital nearby?',enKana:'イズ・ゼア・ア・ホスピタル・ニアバイ？',note:'Emergency: 119 | Police: 110',noteJa:'救急・火事は119、警察は110'},
+      {jp:'道に迷いました',reading:'みちにまよいました',romaji:'Michi ni mayoimashita',en:"I'm lost",enKana:'アイム・ロスト'},
+      {jp:'パスポートをなくしました',reading:'パスポートをなくしました',romaji:'Pasupōto o nakushimashita',en:'I lost my passport',enKana:'アイ・ロスト・マイ・パスポート',note:'Contact your embassy ASAP',noteJa:'すぐに大使館に連絡しましょう'},
+      {jp:'ここはどこですか？',reading:'ここはどこですか？',romaji:'Koko wa doko desu ka?',en:'Where am I?',enKana:'ウェア・アム・アイ？'},
+      {jp:'日本語がわかりません',reading:'にほんごがわかりません',romaji:'Nihongo ga wakarimasen',en:"I don't understand Japanese",enKana:'アイ・ドント・アンダースタンド・ジャパニーズ'},
+      {jp:'財布をなくしました',reading:'さいふをなくしました',romaji:'Saifu o nakushimashita',en:'I lost my wallet',enKana:'アイ・ロスト・マイ・ウォレット'},
+      {jp:'警察を呼んでください',reading:'けいさつをよんでください',romaji:'Keisatsu o yonde kudasai',en:'Please call the police',enKana:'プリーズ・コール・ザ・ポリス'},
+      {jp:'誰かに電話してもらえますか？',reading:'だれかにでんわしてもらえますか？',romaji:'Dareka ni denwa shite moraemasu ka?',en:'Could you call someone for me?',enKana:'クッド・ユー・コール・サムワン・フォー・ミー？'},
+      {jp:'保険に入っています',reading:'ほけんにはいっています',romaji:'Hoken ni haitte imasu',en:'I have insurance',enKana:'アイ・ハブ・インシュランス'},
+      {jp:'大使館はどこですか？',reading:'たいしかんはどこですか？',romaji:'Taishikan wa doko desu ka?',en:'Where is the embassy?',enKana:'ウェア・イズ・ザ・エンバシー？'},
     ]
   },
   {id:'numbers',name:'Numbers',nameJp:'数字',emoji:'🔢',accent:'#6cb4ee',
     words:[
-      {jp:'一',reading:'いち',romaji:'ichi',en:'1 (one)',type:'kanji'},
-      {jp:'二',reading:'に',romaji:'ni',en:'2 (two)',type:'kanji'},
-      {jp:'三',reading:'さん',romaji:'san',en:'3 (three)',type:'kanji'},
-      {jp:'四',reading:'よん / し',romaji:'yon / shi',en:'4 (four)',type:'kanji'},
-      {jp:'五',reading:'ご',romaji:'go',en:'5 (five)',type:'kanji'},
-      {jp:'六',reading:'ろく',romaji:'roku',en:'6 (six)',type:'kanji'},
-      {jp:'七',reading:'なな / しち',romaji:'nana / shichi',en:'7 (seven)',type:'kanji'},
-      {jp:'八',reading:'はち',romaji:'hachi',en:'8 (eight)',type:'kanji'},
-      {jp:'九',reading:'きゅう / く',romaji:'kyū / ku',en:'9 (nine)',type:'kanji'},
-      {jp:'十',reading:'じゅう',romaji:'jū',en:'10 (ten)',type:'kanji'},
-      {jp:'百',reading:'ひゃく',romaji:'hyaku',en:'100 (hundred)',type:'kanji'},
-      {jp:'千',reading:'せん',romaji:'sen',en:'1,000 (thousand)',type:'kanji'},
-      {jp:'万',reading:'まん',romaji:'man',en:'10,000 (ten thousand)',type:'kanji'},
-      {jp:'ゼロ',reading:'ゼロ',romaji:'zero',en:'Zero',type:'katakana'},
-      {jp:'円',reading:'えん',romaji:'en',en:'Yen',type:'kanji'},
-      {jp:'半',reading:'はん',romaji:'han',en:'Half (as in 10:30 = 十時半)',type:'kanji'},
-      {jp:'番',reading:'ばん',romaji:'ban',en:'Number (platform, ticket, turn)',type:'kanji'},
-      {jp:'個',reading:'こ',romaji:'ko',en:'Counter for small objects',type:'kanji'},
+      {jp:'一',reading:'いち',romaji:'ichi',en:'1 (one)',type:'kanji',enSay:'One',enKana:'ワン'},
+      {jp:'二',reading:'に',romaji:'ni',en:'2 (two)',type:'kanji',enSay:'Two',enKana:'トゥー'},
+      {jp:'三',reading:'さん',romaji:'san',en:'3 (three)',type:'kanji',enSay:'Three',enKana:'スリー'},
+      {jp:'四',reading:'よん / し',romaji:'yon / shi',en:'4 (four)',type:'kanji',enSay:'Four',enKana:'フォー'},
+      {jp:'五',reading:'ご',romaji:'go',en:'5 (five)',type:'kanji',enSay:'Five',enKana:'ファイブ'},
+      {jp:'六',reading:'ろく',romaji:'roku',en:'6 (six)',type:'kanji',enSay:'Six',enKana:'シックス'},
+      {jp:'七',reading:'なな / しち',romaji:'nana / shichi',en:'7 (seven)',type:'kanji',enSay:'Seven',enKana:'セブン'},
+      {jp:'八',reading:'はち',romaji:'hachi',en:'8 (eight)',type:'kanji',enSay:'Eight',enKana:'エイト'},
+      {jp:'九',reading:'きゅう / く',romaji:'kyū / ku',en:'9 (nine)',type:'kanji',enSay:'Nine',enKana:'ナイン'},
+      {jp:'十',reading:'じゅう',romaji:'jū',en:'10 (ten)',type:'kanji',enSay:'Ten',enKana:'テン'},
+      {jp:'百',reading:'ひゃく',romaji:'hyaku',en:'100 (hundred)',type:'kanji',enSay:'A hundred',enKana:'ア・ハンドレッド'},
+      {jp:'千',reading:'せん',romaji:'sen',en:'1,000 (thousand)',type:'kanji',enSay:'A thousand',enKana:'ア・サウザンド'},
+      {jp:'万',reading:'まん',romaji:'man',en:'10,000 (ten thousand)',type:'kanji',enSay:'Ten thousand',enKana:'テン・サウザンド'},
+      {jp:'ゼロ',reading:'ゼロ',romaji:'zero',en:'Zero',type:'katakana',enKana:'ゼロ'},
+      {jp:'円',reading:'えん',romaji:'en',en:'Yen',type:'kanji',enKana:'イェン'},
+      {jp:'半',reading:'はん',romaji:'han',en:'Half (as in 10:30 = 十時半)',type:'kanji',enSay:'Half past',enKana:'ハーフパスト'},
+      {jp:'番',reading:'ばん',romaji:'ban',en:'Number (platform, ticket, turn)',type:'kanji',enSay:'Number',enKana:'ナンバー'},
+      {jp:'個',reading:'こ',romaji:'ko',en:'Counter for small objects',type:'kanji',enSay:'Items',enKana:'アイテムズ'},
     ],
     sentences:[
-      {jp:'ひとつください',reading:'ひとつください',romaji:'Hitotsu kudasai',en:'One, please',note:'Counter: ひとつ ふたつ みっつ よっつ いつつ'},
-      {jp:'いくらですか？',reading:'いくらですか？',romaji:'Ikura desu ka?',en:'How much is it?'},
-      {jp:'何時ですか？',reading:'なんじですか？',romaji:'Nanji desu ka?',en:'What time is it?'},
-      {jp:'三つください',reading:'みっつください',romaji:'Mittsu kudasai',en:'Three, please',note:'ふたつ, みっつ, よっつ, いつつ…'},
-      {jp:'五百円です',reading:'ごひゃくえんです',romaji:'Gohyaku-en desu',en:"It's 500 yen"},
-      {jp:'十時半です',reading:'じゅうじはんです',romaji:'Jūji han desu',en:"It's 10:30"},
-      {jp:'二番線です',reading:'にばんせんです',romaji:'Niban-sen desu',en:"It's platform 2"},
-      {jp:'二個ください',reading:'にこください',romaji:'Niko kudasai',en:'Two (items), please'},
+      {jp:'ひとつください',reading:'ひとつください',romaji:'Hitotsu kudasai',en:'One, please',enKana:'ワン、プリーズ',note:'Counter: ひとつ ふたつ みっつ よっつ いつつ',noteJa:'数え方：ひとつ、ふたつ、みっつ、よっつ、いつつ'},
+      {jp:'いくらですか？',reading:'いくらですか？',romaji:'Ikura desu ka?',en:'How much is it?',enKana:'ハウマッチ・イズ・イット？'},
+      {jp:'何時ですか？',reading:'なんじですか？',romaji:'Nanji desu ka?',en:'What time is it?',enKana:'ワット・タイム・イズ・イット？'},
+      {jp:'三つください',reading:'みっつください',romaji:'Mittsu kudasai',en:'Three, please',enKana:'スリー、プリーズ',note:'ふたつ, みっつ, よっつ, いつつ…',noteJa:'ふたつ、みっつ、よっつ、いつつ…'},
+      {jp:'五百円です',reading:'ごひゃくえんです',romaji:'Gohyaku-en desu',en:"It's 500 yen",enKana:'イッツ・ファイブハンドレッド・イェン'},
+      {jp:'十時半です',reading:'じゅうじはんです',romaji:'Jūji han desu',en:"It's 10:30",enKana:'イッツ・テンサーティー'},
+      {jp:'二番線です',reading:'にばんせんです',romaji:'Niban-sen desu',en:"It's platform 2",enKana:'イッツ・プラットフォーム・トゥー'},
+      {jp:'二個ください',reading:'にこください',romaji:'Niko kudasai',en:'Two (items), please',enSay:'Two of these, please',enKana:'トゥー・オブ・ジーズ、プリーズ'},
     ]
   },
   {id:'smalltalk',name:'Small Talk',nameJp:'雑談',emoji:'💬',accent:'#ff85c1',
     words:[
-      {jp:'友達',reading:'ともだち',romaji:'tomodachi',en:'Friend',type:'kanji'},
-      {jp:'趣味',reading:'しゅみ',romaji:'shumi',en:'Hobby',type:'kanji'},
-      {jp:'仕事',reading:'しごと',romaji:'shigoto',en:'Work / job',type:'kanji'},
-      {jp:'名前',reading:'なまえ',romaji:'namae',en:'Name',type:'kanji'},
-      {jp:'国',reading:'くに',romaji:'kuni',en:'Country',type:'kanji'},
-      {jp:'旅行',reading:'りょこう',romaji:'ryokō',en:'Trip / travel',type:'kanji'},
-      {jp:'初めて',reading:'はじめて',romaji:'hajimete',en:'For the first time',type:'kanji'},
-      {jp:'楽しい',reading:'たのしい',romaji:'tanoshii',en:'Fun / enjoyable',type:'kanji'},
-      {jp:'好き',reading:'すき',romaji:'suki',en:'To like',type:'kanji'},
-      {jp:'写真',reading:'しゃしん',romaji:'shashin',en:'Photo',type:'kanji'},
-      {jp:'一緒',reading:'いっしょ',romaji:'issho',en:'Together',type:'kanji'},
-      {jp:'天気',reading:'てんき',romaji:'tenki',en:'Weather',type:'kanji'},
+      {jp:'友達',reading:'ともだち',romaji:'tomodachi',en:'Friend',type:'kanji',enKana:'フレンド'},
+      {jp:'趣味',reading:'しゅみ',romaji:'shumi',en:'Hobby',type:'kanji',enKana:'ホビー'},
+      {jp:'仕事',reading:'しごと',romaji:'shigoto',en:'Work / job',type:'kanji',enSay:'Work',enKana:'ワーク'},
+      {jp:'名前',reading:'なまえ',romaji:'namae',en:'Name',type:'kanji',enKana:'ネーム'},
+      {jp:'国',reading:'くに',romaji:'kuni',en:'Country',type:'kanji',enKana:'カントリー'},
+      {jp:'旅行',reading:'りょこう',romaji:'ryokō',en:'Trip / travel',type:'kanji',enSay:'A trip',enKana:'ア・トリップ'},
+      {jp:'初めて',reading:'はじめて',romaji:'hajimete',en:'For the first time',type:'kanji',enKana:'フォー・ザ・ファースト・タイム'},
+      {jp:'楽しい',reading:'たのしい',romaji:'tanoshii',en:'Fun / enjoyable',type:'kanji',enSay:'Fun',enKana:'ファン'},
+      {jp:'好き',reading:'すき',romaji:'suki',en:'To like',type:'kanji',enSay:'I like it',enKana:'アイ・ライク・イット'},
+      {jp:'写真',reading:'しゃしん',romaji:'shashin',en:'Photo',type:'kanji',enKana:'フォト'},
+      {jp:'一緒',reading:'いっしょ',romaji:'issho',en:'Together',type:'kanji',enKana:'トゥゲザー'},
+      {jp:'天気',reading:'てんき',romaji:'tenki',en:'Weather',type:'kanji',enKana:'ウェザー'},
     ],
     sentences:[
-      {jp:'お名前は何ですか？',reading:'おなまえはなんですか？',romaji:'Onamae wa nan desu ka?',en:"What's your name?"},
-      {jp:'どこから来ましたか？',reading:'どこからきましたか？',romaji:'Doko kara kimashita ka?',en:'Where are you from?'},
-      {jp:'日本は初めてです',reading:'にほんははじめてです',romaji:'Nihon wa hajimete desu',en:"It's my first time in Japan"},
-      {jp:'写真を撮ってもいいですか？',reading:'しゃしんをとってもいいですか？',romaji:'Shashin o totte mo ii desu ka?',en:'May I take a photo?'},
-      {jp:'ラインを交換しませんか？',reading:'ラインをこうかんしませんか？',romaji:'Rain o kōkan shimasen ka?',en:'Shall we exchange LINE IDs?',note:"LINE is Japan's main messenger app"},
-      {jp:'今日はいい天気ですね',reading:'きょうはいいてんきですね',romaji:'Kyō wa ii tenki desu ne',en:"Nice weather today, isn't it?"},
-      {jp:'趣味は何ですか？',reading:'しゅみはなんですか？',romaji:'Shumi wa nan desu ka?',en:'What are your hobbies?'},
-      {jp:'また会いましょう',reading:'またあいましょう',romaji:'Mata aimashō',en:"Let's meet again"},
-      {jp:'一人で旅行しています',reading:'ひとりでりょこうしています',romaji:'Hitori de ryokō shite imasu',en:"I'm traveling alone"},
-      {jp:'日本語を勉強しています',reading:'にほんごをべんきょうしています',romaji:'Nihongo o benkyō shite imasu',en:"I'm studying Japanese"},
+      {jp:'お名前は何ですか？',reading:'おなまえはなんですか？',romaji:'Onamae wa nan desu ka?',en:"What's your name?",enKana:'ワッツ・ユア・ネーム？'},
+      {jp:'どこから来ましたか？',reading:'どこからきましたか？',romaji:'Doko kara kimashita ka?',en:'Where are you from?',enKana:'ウェア・アー・ユー・フロム？'},
+      {jp:'日本は初めてです',reading:'にほんははじめてです',romaji:'Nihon wa hajimete desu',en:"It's my first time in Japan",enKana:'イッツ・マイ・ファースト・タイム・イン・ジャパン'},
+      {jp:'写真を撮ってもいいですか？',reading:'しゃしんをとってもいいですか？',romaji:'Shashin o totte mo ii desu ka?',en:'May I take a photo?',enKana:'メイ・アイ・テイク・ア・フォト？'},
+      {jp:'ラインを交換しませんか？',reading:'ラインをこうかんしませんか？',romaji:'Rain o kōkan shimasen ka?',en:'Shall we exchange LINE IDs?',enKana:'シャル・ウィー・エクスチェンジ・ライン・アイディーズ？',note:"LINE is Japan's main messenger app",noteJa:'LINEは日本で一番使われているメッセンジャーです'},
+      {jp:'今日はいい天気ですね',reading:'きょうはいいてんきですね',romaji:'Kyō wa ii tenki desu ne',en:"Nice weather today, isn't it?",enKana:'ナイス・ウェザー・トゥデイ、イズント・イット？'},
+      {jp:'趣味は何ですか？',reading:'しゅみはなんですか？',romaji:'Shumi wa nan desu ka?',en:'What are your hobbies?',enKana:'ワット・アー・ユア・ホビーズ？'},
+      {jp:'また会いましょう',reading:'またあいましょう',romaji:'Mata aimashō',en:"Let's meet again",enKana:'レッツ・ミート・アゲイン'},
+      {jp:'一人で旅行しています',reading:'ひとりでりょこうしています',romaji:'Hitori de ryokō shite imasu',en:"I'm traveling alone",enKana:'アイム・トラベリング・アローン'},
+      {jp:'日本語を勉強しています',reading:'にほんごをべんきょうしています',romaji:'Nihongo o benkyō shite imasu',en:"I'm studying Japanese",enKana:'アイム・スタディング・ジャパニーズ'},
     ]
   },
   {id:'directions',name:'Directions',nameJp:'道案内',emoji:'🗺️',accent:'#5dade2',
     words:[
-      {jp:'右',reading:'みぎ',romaji:'migi',en:'Right',type:'kanji'},
-      {jp:'左',reading:'ひだり',romaji:'hidari',en:'Left',type:'kanji'},
-      {jp:'まっすぐ',reading:'まっすぐ',romaji:'massugu',en:'Straight ahead',type:'hiragana'},
-      {jp:'交差点',reading:'こうさてん',romaji:'kōsaten',en:'Intersection',type:'kanji'},
-      {jp:'角',reading:'かど',romaji:'kado',en:'Corner',type:'kanji'},
-      {jp:'近い',reading:'ちかい',romaji:'chikai',en:'Close / nearby',type:'kanji'},
-      {jp:'遠い',reading:'とおい',romaji:'tōi',en:'Far',type:'kanji'},
-      {jp:'地図',reading:'ちず',romaji:'chizu',en:'Map',type:'kanji'},
-      {jp:'道',reading:'みち',romaji:'michi',en:'Road / way',type:'kanji'},
-      {jp:'信号',reading:'しんごう',romaji:'shingō',en:'Traffic light',type:'kanji'},
-      {jp:'北',reading:'きた',romaji:'kita',en:'North',type:'kanji'},
-      {jp:'南',reading:'みなみ',romaji:'minami',en:'South',type:'kanji'},
-      {jp:'東',reading:'ひがし',romaji:'higashi',en:'East',type:'kanji'},
-      {jp:'西',reading:'にし',romaji:'nishi',en:'West',type:'kanji'},
-      {jp:'歩く',reading:'あるく',romaji:'aruku',en:'To walk',type:'kanji'},
+      {jp:'右',reading:'みぎ',romaji:'migi',en:'Right',type:'kanji',enKana:'ライト'},
+      {jp:'左',reading:'ひだり',romaji:'hidari',en:'Left',type:'kanji',enKana:'レフト'},
+      {jp:'まっすぐ',reading:'まっすぐ',romaji:'massugu',en:'Straight ahead',type:'hiragana',enKana:'ストレート・アヘッド'},
+      {jp:'交差点',reading:'こうさてん',romaji:'kōsaten',en:'Intersection',type:'kanji',enKana:'インターセクション'},
+      {jp:'角',reading:'かど',romaji:'kado',en:'Corner',type:'kanji',enKana:'コーナー'},
+      {jp:'近い',reading:'ちかい',romaji:'chikai',en:'Close / nearby',type:'kanji',enSay:'Nearby',enKana:'ニアバイ'},
+      {jp:'遠い',reading:'とおい',romaji:'tōi',en:'Far',type:'kanji',enKana:'ファー'},
+      {jp:'地図',reading:'ちず',romaji:'chizu',en:'Map',type:'kanji',enKana:'マップ'},
+      {jp:'道',reading:'みち',romaji:'michi',en:'Road / way',type:'kanji',enSay:'The way',enKana:'ザ・ウェイ'},
+      {jp:'信号',reading:'しんごう',romaji:'shingō',en:'Traffic light',type:'kanji',enKana:'トラフィックライト'},
+      {jp:'北',reading:'きた',romaji:'kita',en:'North',type:'kanji',enKana:'ノース'},
+      {jp:'南',reading:'みなみ',romaji:'minami',en:'South',type:'kanji',enKana:'サウス'},
+      {jp:'東',reading:'ひがし',romaji:'higashi',en:'East',type:'kanji',enKana:'イースト'},
+      {jp:'西',reading:'にし',romaji:'nishi',en:'West',type:'kanji',enKana:'ウエスト'},
+      {jp:'歩く',reading:'あるく',romaji:'aruku',en:'To walk',type:'kanji',enSay:'Walk',enKana:'ウォーク'},
     ],
     sentences:[
-      {jp:'駅はどちらですか？',reading:'えきはどちらですか？',romaji:'Eki wa dochira desu ka?',en:'Which way is the station?'},
-      {jp:'駅まではどう行きますか？',reading:'えきまではどういきますか？',romaji:'Eki made wa dō ikimasu ka?',en:'How do I get to the station?'},
-      {jp:'近くにコンビニはありますか？',reading:'ちかくにコンビニはありますか？',romaji:'Chikaku ni konbini wa arimasu ka?',en:'Is there a convenience store nearby?'},
-      {jp:'この辺りにATMはありますか？',reading:'このあたりにエーティーエムはありますか？',romaji:'Kono atari ni ē tī emu wa arimasu ka?',en:'Is there an ATM around here?'},
-      {jp:'歩いて何分くらいですか？',reading:'あるいてなんぷんくらいですか？',romaji:'Aruite nan-pun kurai desu ka?',en:'About how many minutes on foot?'},
-      {jp:'右に曲がりますか？',reading:'みぎにまがりますか？',romaji:'Migi ni magarimasu ka?',en:'Do I turn right?'},
-      {jp:'まっすぐ行ってください',reading:'まっすぐいってください',romaji:'Massugu itte kudasai',en:'Please go straight'},
-      {jp:'この道で合っていますか？',reading:'このみちであっていますか？',romaji:'Kono michi de atte imasu ka?',en:'Is this the right way?'},
-      {jp:'英語の地図はありますか？',reading:'えいごのちずはありますか？',romaji:'Eigo no chizu wa arimasu ka?',en:'Do you have a map in English?'},
-      {jp:'これを地図で見せていただけますか？',reading:'これをちずでみせていただけますか？',romaji:'Kore o chizu de misete itadakemasu ka?',en:'Could you show me this on the map?'},
+      {jp:'駅はどちらですか？',reading:'えきはどちらですか？',romaji:'Eki wa dochira desu ka?',en:'Which way is the station?',enKana:'ウィッチ・ウェイ・イズ・ザ・ステーション？'},
+      {jp:'駅まではどう行きますか？',reading:'えきまではどういきますか？',romaji:'Eki made wa dō ikimasu ka?',en:'How do I get to the station?',enKana:'ハウ・ドゥー・アイ・ゲット・トゥー・ザ・ステーション？'},
+      {jp:'近くにコンビニはありますか？',reading:'ちかくにコンビニはありますか？',romaji:'Chikaku ni konbini wa arimasu ka?',en:'Is there a convenience store nearby?',enKana:'イズ・ゼア・ア・コンビニエンス・ストア・ニアバイ？'},
+      {jp:'この辺りにATMはありますか？',reading:'このあたりにエーティーエムはありますか？',romaji:'Kono atari ni ē tī emu wa arimasu ka?',en:'Is there an ATM around here?',enKana:'イズ・ゼア・アン・エーティーエム・アラウンド・ヒア？'},
+      {jp:'歩いて何分くらいですか？',reading:'あるいてなんぷんくらいですか？',romaji:'Aruite nan-pun kurai desu ka?',en:'About how many minutes on foot?',enKana:'アバウト・ハウ・メニー・ミニッツ・オン・フット？'},
+      {jp:'右に曲がりますか？',reading:'みぎにまがりますか？',romaji:'Migi ni magarimasu ka?',en:'Do I turn right?',enKana:'ドゥー・アイ・ターン・ライト？'},
+      {jp:'まっすぐ行ってください',reading:'まっすぐいってください',romaji:'Massugu itte kudasai',en:'Please go straight',enKana:'プリーズ・ゴー・ストレート'},
+      {jp:'この道で合っていますか？',reading:'このみちであっていますか？',romaji:'Kono michi de atte imasu ka?',en:'Is this the right way?',enKana:'イズ・ディス・ザ・ライト・ウェイ？'},
+      {jp:'英語の地図はありますか？',reading:'えいごのちずはありますか？',romaji:'Eigo no chizu wa arimasu ka?',en:'Do you have a map in English?',enKana:'ドゥー・ユー・ハブ・ア・マップ・イン・イングリッシュ？'},
+      {jp:'これを地図で見せていただけますか？',reading:'これをちずでみせていただけますか？',romaji:'Kore o chizu de misete itadakemasu ka?',en:'Could you show me this on the map?',enKana:'クッド・ユー・ショー・ミー・ディス・オン・ザ・マップ？'},
     ]
   },
   {id:'polite',name:'Polite Phrases',nameJp:'丁寧・謝罪',emoji:'🙏',accent:'#c9a0dc',
     words:[
-      {jp:'失礼',reading:'しつれい',romaji:'shitsurei',en:'Excuse me / rudeness (formal)',type:'kanji'},
-      {jp:'感謝',reading:'かんしゃ',romaji:'kansha',en:'Gratitude',type:'kanji'},
-      {jp:'問題',reading:'もんだい',romaji:'mondai',en:'Problem',type:'kanji'},
-      {jp:'遠慮',reading:'えんりょ',romaji:'enryo',en:'Holding back / restraint',type:'kanji'},
-      {jp:'結構',reading:'けっこう',romaji:'kekkō',en:'Fine / no thank you (depends on tone)',type:'kanji'},
-      {jp:'迷惑',reading:'めいわく',romaji:'meiwaku',en:'Trouble / inconvenience',type:'kanji'},
-      {jp:'忙しい',reading:'いそがしい',romaji:'isogashii',en:'Busy',type:'kanji'},
+      {jp:'失礼',reading:'しつれい',romaji:'shitsurei',en:'Excuse me / rudeness (formal)',type:'kanji',enSay:'Excuse me',enKana:'エクスキューズ・ミー'},
+      {jp:'感謝',reading:'かんしゃ',romaji:'kansha',en:'Gratitude',type:'kanji',enKana:'グラティテュード'},
+      {jp:'問題',reading:'もんだい',romaji:'mondai',en:'Problem',type:'kanji',enKana:'プロブレム'},
+      {jp:'遠慮',reading:'えんりょ',romaji:'enryo',en:'Holding back / restraint',type:'kanji',enSay:"I don't want to impose",enKana:'アイ・ドント・ウォント・トゥー・インポーズ'},
+      {jp:'結構',reading:'けっこう',romaji:'kekkō',en:'Fine / no thank you (depends on tone)',type:'kanji',enSay:'No thank you',enKana:'ノー・サンキュー'},
+      {jp:'迷惑',reading:'めいわく',romaji:'meiwaku',en:'Trouble / inconvenience',type:'kanji',enSay:'Trouble',enKana:'トラブル'},
+      {jp:'忙しい',reading:'いそがしい',romaji:'isogashii',en:'Busy',type:'kanji',enKana:'ビジー'},
     ],
     sentences:[
-      {jp:'申し訳ありません',reading:'もうしわけありません',romaji:'Mōshiwake arimasen',en:"I'm very sorry",note:'More formal than すみません'},
-      {jp:'遅れてすみません',reading:'おくれてすみません',romaji:'Okurete sumimasen',en:"Sorry I'm late"},
-      {jp:'お待たせしました',reading:'おまたせしました',romaji:'Omatase shimashita',en:'Sorry to have kept you waiting'},
-      {jp:'結構です',reading:'けっこうです',romaji:'Kekkō desu',en:"No thank you / I'm fine",note:'A polite way to decline'},
-      {jp:'大丈夫です、ありがとうございます',reading:'だいじょうぶです、ありがとうございます',romaji:'Daijōbu desu, arigatō gozaimasu',en:"I'm fine, thank you"},
-      {jp:'気にしないでください',reading:'きにしないでください',romaji:'Ki ni shinaide kudasai',en:"Please don't worry about it"},
-      {jp:'ご迷惑をおかけしてすみません',reading:'ごめいわくをおかけしてすみません',romaji:'Gomeiwaku o okake shite sumimasen',en:'Sorry for the trouble'},
-      {jp:'どうぞよろしくお願いします',reading:'どうぞよろしくおねがいします',romaji:'Dōzo yoroshiku onegai shimasu',en:'Please treat me well / I look forward to it'},
-      {jp:'お先にどうぞ',reading:'おさきにどうぞ',romaji:'Osaki ni dōzo',en:'After you / please go ahead'},
-      {jp:'構いません',reading:'かまいません',romaji:'Kamaimasen',en:"I don't mind / it's no problem"},
-      {jp:'おかげさまで',reading:'おかげさまで',romaji:'Okage-sama de',en:"Thanks to you (I'm fine)"},
-      {jp:'お忙しいところすみません',reading:'おいそがしいところすみません',romaji:'Oisogashii tokoro sumimasen',en:"Sorry to bother you when you're busy"},
+      {jp:'申し訳ありません',reading:'もうしわけありません',romaji:'Mōshiwake arimasen',en:"I'm very sorry",enKana:'アイム・ベリー・ソーリー',note:'More formal than すみません',noteJa:'「すみません」より丁寧です'},
+      {jp:'遅れてすみません',reading:'おくれてすみません',romaji:'Okurete sumimasen',en:"Sorry I'm late",enKana:'ソーリー・アイム・レイト'},
+      {jp:'お待たせしました',reading:'おまたせしました',romaji:'Omatase shimashita',en:'Sorry to have kept you waiting',enKana:'ソーリー・トゥー・ハブ・ケプト・ユー・ウェイティング'},
+      {jp:'結構です',reading:'けっこうです',romaji:'Kekkō desu',en:"No thank you / I'm fine",enSay:'No thank you',enKana:'ノー・サンキュー',note:'A polite way to decline',noteJa:'丁寧に断る言い方です'},
+      {jp:'大丈夫です、ありがとうございます',reading:'だいじょうぶです、ありがとうございます',romaji:'Daijōbu desu, arigatō gozaimasu',en:"I'm fine, thank you",enKana:'アイム・ファイン、サンキュー'},
+      {jp:'気にしないでください',reading:'きにしないでください',romaji:'Ki ni shinaide kudasai',en:"Please don't worry about it",enKana:'プリーズ・ドント・ウォーリー・アバウト・イット'},
+      {jp:'ご迷惑をおかけしてすみません',reading:'ごめいわくをおかけしてすみません',romaji:'Gomeiwaku o okake shite sumimasen',en:'Sorry for the trouble',enKana:'ソーリー・フォー・ザ・トラブル'},
+      {jp:'どうぞよろしくお願いします',reading:'どうぞよろしくおねがいします',romaji:'Dōzo yoroshiku onegai shimasu',en:'Please treat me well / I look forward to it',enSay:'I look forward to it',enKana:'アイ・ルック・フォワード・トゥー・イット'},
+      {jp:'お先にどうぞ',reading:'おさきにどうぞ',romaji:'Osaki ni dōzo',en:'After you / please go ahead',enSay:'After you',enKana:'アフター・ユー'},
+      {jp:'構いません',reading:'かまいません',romaji:'Kamaimasen',en:"I don't mind / it's no problem",enSay:"I don't mind",enKana:'アイ・ドント・マインド'},
+      {jp:'おかげさまで',reading:'おかげさまで',romaji:'Okage-sama de',en:"Thanks to you (I'm fine)",enSay:"I'm fine, thank you",enKana:'アイム・ファイン、サンキュー'},
+      {jp:'お忙しいところすみません',reading:'おいそがしいところすみません',romaji:'Oisogashii tokoro sumimasen',en:"Sorry to bother you when you're busy",enKana:'ソーリー・トゥー・ボザー・ユー・ウェン・ユーアー・ビジー'},
     ]
   },
   {id:'pharmacy',name:'Pharmacy & Health',nameJp:'薬局',emoji:'💊',accent:'#81c784',
     words:[
-      {jp:'薬局',reading:'やっきょく',romaji:'yakkyoku',en:'Pharmacy',type:'kanji'},
-      {jp:'ドラッグストア',reading:'ドラッグストア',romaji:'doraggu sutoa',en:'Drugstore',type:'katakana'},
-      {jp:'熱',reading:'ねつ',romaji:'netsu',en:'Fever',type:'kanji'},
-      {jp:'風邪',reading:'かぜ',romaji:'kaze',en:'A cold',type:'kanji'},
-      {jp:'頭痛',reading:'ずつう',romaji:'zutsū',en:'Headache',type:'kanji'},
-      {jp:'腹痛',reading:'ふくつう',romaji:'fukutsū',en:'Stomachache',type:'kanji'},
-      {jp:'咳',reading:'せき',romaji:'seki',en:'Cough',type:'kanji'},
-      {jp:'処方箋',reading:'しょほうせん',romaji:'shohōsen',en:'Prescription',type:'kanji'},
-      {jp:'絆創膏',reading:'ばんそうこう',romaji:'bansōkō',en:'Adhesive bandage',type:'kanji'},
-      {jp:'痛み止め',reading:'いたみどめ',romaji:'itamidome',en:'Painkiller',type:'kanji'},
-      {jp:'マスク',reading:'マスク',romaji:'masuku',en:'Face mask',type:'katakana'},
-      {jp:'保険証',reading:'ほけんしょう',romaji:'hokenshō',en:'Insurance card',type:'kanji'},
-      {jp:'吐き気',reading:'はきけ',romaji:'hakike',en:'Nausea',type:'kanji'},
+      {jp:'薬局',reading:'やっきょく',romaji:'yakkyoku',en:'Pharmacy',type:'kanji',enKana:'ファーマシー'},
+      {jp:'ドラッグストア',reading:'ドラッグストア',romaji:'doraggu sutoa',en:'Drugstore',type:'katakana',enKana:'ドラッグストア'},
+      {jp:'熱',reading:'ねつ',romaji:'netsu',en:'Fever',type:'kanji',enKana:'フィーバー'},
+      {jp:'風邪',reading:'かぜ',romaji:'kaze',en:'A cold',type:'kanji',enKana:'ア・コールド'},
+      {jp:'頭痛',reading:'ずつう',romaji:'zutsū',en:'Headache',type:'kanji',enKana:'ヘッドエイク'},
+      {jp:'腹痛',reading:'ふくつう',romaji:'fukutsū',en:'Stomachache',type:'kanji',enKana:'ストマックエイク'},
+      {jp:'咳',reading:'せき',romaji:'seki',en:'Cough',type:'kanji',enKana:'コフ'},
+      {jp:'処方箋',reading:'しょほうせん',romaji:'shohōsen',en:'Prescription',type:'kanji',enKana:'プリスクリプション'},
+      {jp:'絆創膏',reading:'ばんそうこう',romaji:'bansōkō',en:'Adhesive bandage',type:'kanji',enKana:'アドヒーシブ・バンデージ'},
+      {jp:'痛み止め',reading:'いたみどめ',romaji:'itamidome',en:'Painkiller',type:'kanji',enKana:'ペインキラー'},
+      {jp:'マスク',reading:'マスク',romaji:'masuku',en:'Face mask',type:'katakana',enKana:'フェイスマスク'},
+      {jp:'保険証',reading:'ほけんしょう',romaji:'hokenshō',en:'Insurance card',type:'kanji',enKana:'インシュランス・カード'},
+      {jp:'吐き気',reading:'はきけ',romaji:'hakike',en:'Nausea',type:'kanji',enKana:'ノージア'},
     ],
     sentences:[
-      {jp:'頭痛がします',reading:'ずつうがします',romaji:'Zutsū ga shimasu',en:'I have a headache'},
-      {jp:'風邪薬はありますか？',reading:'かぜぐすりはありますか？',romaji:'Kazegusuri wa arimasu ka?',en:'Do you have cold medicine?'},
-      {jp:'これを一日何回飲みますか？',reading:'これをいちにちなんかいのみますか？',romaji:'Kore o ichinichi nankai nomimasu ka?',en:'How many times a day do I take this?'},
-      {jp:'食後に飲んでください',reading:'しょくごにのんでください',romaji:'Shokugo ni nonde kudasai',en:'Please take it after meals',note:'Staff may tell you this'},
-      {jp:'熱があります',reading:'ねつがあります',romaji:'Netsu ga arimasu',en:'I have a fever'},
-      {jp:'吐き気がします',reading:'はきけがします',romaji:'Hakike ga shimasu',en:'I feel nauseous'},
-      {jp:'飲めない薬があります',reading:'のめないくすりがあります',romaji:'Nomenai kusuri ga arimasu',en:'There is medicine I cannot take'},
-      {jp:'英語の説明書はありますか？',reading:'えいごのせつめいしょはありますか？',romaji:'Eigo no setsumeisho wa arimasu ka?',en:'Is there an information sheet in English?'},
-      {jp:'薬局はどこですか？',reading:'やっきょくはどこですか？',romaji:'Yakkyoku wa doko desu ka?',en:'Where is the pharmacy?'},
-      {jp:'痛み止めをください',reading:'いたみどめをください',romaji:'Itamidome o kudasai',en:'Painkillers, please'},
+      {jp:'頭痛がします',reading:'ずつうがします',romaji:'Zutsū ga shimasu',en:'I have a headache',enKana:'アイ・ハブ・ア・ヘッドエイク'},
+      {jp:'風邪薬はありますか？',reading:'かぜぐすりはありますか？',romaji:'Kazegusuri wa arimasu ka?',en:'Do you have cold medicine?',enKana:'ドゥー・ユー・ハブ・コールド・メディスン？'},
+      {jp:'これを一日何回飲みますか？',reading:'これをいちにちなんかいのみますか？',romaji:'Kore o ichinichi nankai nomimasu ka?',en:'How many times a day do I take this?',enKana:'ハウ・メニー・タイムズ・ア・デイ・ドゥー・アイ・テイク・ディス？'},
+      {jp:'食後に飲んでください',reading:'しょくごにのんでください',romaji:'Shokugo ni nonde kudasai',en:'Please take it after meals',enKana:'プリーズ・テイク・イット・アフター・ミールズ',note:'Staff may tell you this',noteJa:'薬剤師や店員がこう説明することがあります'},
+      {jp:'熱があります',reading:'ねつがあります',romaji:'Netsu ga arimasu',en:'I have a fever',enKana:'アイ・ハブ・ア・フィーバー'},
+      {jp:'吐き気がします',reading:'はきけがします',romaji:'Hakike ga shimasu',en:'I feel nauseous',enKana:'アイ・フィール・ノーシアス'},
+      {jp:'飲めない薬があります',reading:'のめないくすりがあります',romaji:'Nomenai kusuri ga arimasu',en:'There is medicine I cannot take',enKana:'ゼア・イズ・メディスン・アイ・キャノット・テイク'},
+      {jp:'英語の説明書はありますか？',reading:'えいごのせつめいしょはありますか？',romaji:'Eigo no setsumeisho wa arimasu ka?',en:'Is there an information sheet in English?',enKana:'イズ・ゼア・アン・インフォメーション・シート・イン・イングリッシュ？'},
+      {jp:'薬局はどこですか？',reading:'やっきょくはどこですか？',romaji:'Yakkyoku wa doko desu ka?',en:'Where is the pharmacy?',enKana:'ウェア・イズ・ザ・ファーマシー？'},
+      {jp:'痛み止めをください',reading:'いたみどめをください',romaji:'Itamidome o kudasai',en:'Painkillers, please',enKana:'ペインキラーズ、プリーズ'},
     ]
   },
   {id:'time',name:'Time & Days',nameJp:'時間・曜日',emoji:'⏰',accent:'#f4a261',
     words:[
-      {jp:'今日',reading:'きょう',romaji:'kyō',en:'Today',type:'kanji'},
-      {jp:'明日',reading:'あした',romaji:'ashita',en:'Tomorrow',type:'kanji'},
-      {jp:'昨日',reading:'きのう',romaji:'kinō',en:'Yesterday',type:'kanji'},
-      {jp:'今',reading:'いま',romaji:'ima',en:'Now',type:'kanji'},
-      {jp:'午前',reading:'ごぜん',romaji:'gozen',en:'A.M. / morning',type:'kanji'},
-      {jp:'午後',reading:'ごご',romaji:'gogo',en:'P.M. / afternoon',type:'kanji'},
-      {jp:'月曜日',reading:'げつようび',romaji:'getsuyōbi',en:'Monday',type:'kanji'},
-      {jp:'火曜日',reading:'かようび',romaji:'kayōbi',en:'Tuesday',type:'kanji'},
-      {jp:'水曜日',reading:'すいようび',romaji:'suiyōbi',en:'Wednesday',type:'kanji'},
-      {jp:'木曜日',reading:'もくようび',romaji:'mokuyōbi',en:'Thursday',type:'kanji'},
-      {jp:'金曜日',reading:'きんようび',romaji:"kin'yōbi",en:'Friday',type:'kanji'},
-      {jp:'土曜日',reading:'どようび',romaji:'doyōbi',en:'Saturday',type:'kanji'},
-      {jp:'日曜日',reading:'にちようび',romaji:'nichiyōbi',en:'Sunday',type:'kanji'},
-      {jp:'週末',reading:'しゅうまつ',romaji:'shūmatsu',en:'Weekend',type:'kanji'},
-      {jp:'朝',reading:'あさ',romaji:'asa',en:'Morning',type:'kanji'},
-      {jp:'昼',reading:'ひる',romaji:'hiru',en:'Noon / daytime',type:'kanji'},
-      {jp:'夜',reading:'よる',romaji:'yoru',en:'Night / evening',type:'kanji'},
-      {jp:'分',reading:'ふん / ぷん',romaji:'fun / pun',en:'Minute',type:'kanji'},
+      {jp:'今日',reading:'きょう',romaji:'kyō',en:'Today',type:'kanji',enKana:'トゥデイ'},
+      {jp:'明日',reading:'あした',romaji:'ashita',en:'Tomorrow',type:'kanji',enKana:'トゥモロー'},
+      {jp:'昨日',reading:'きのう',romaji:'kinō',en:'Yesterday',type:'kanji',enKana:'イエスタデイ'},
+      {jp:'今',reading:'いま',romaji:'ima',en:'Now',type:'kanji',enKana:'ナウ'},
+      {jp:'午前',reading:'ごぜん',romaji:'gozen',en:'A.M. / morning',type:'kanji',enSay:'A.M.',enKana:'エーエム'},
+      {jp:'午後',reading:'ごご',romaji:'gogo',en:'P.M. / afternoon',type:'kanji',enSay:'P.M.',enKana:'ピーエム'},
+      {jp:'月曜日',reading:'げつようび',romaji:'getsuyōbi',en:'Monday',type:'kanji',enKana:'マンデイ'},
+      {jp:'火曜日',reading:'かようび',romaji:'kayōbi',en:'Tuesday',type:'kanji',enKana:'チューズデイ'},
+      {jp:'水曜日',reading:'すいようび',romaji:'suiyōbi',en:'Wednesday',type:'kanji',enKana:'ウェンズデイ'},
+      {jp:'木曜日',reading:'もくようび',romaji:'mokuyōbi',en:'Thursday',type:'kanji',enKana:'サーズデイ'},
+      {jp:'金曜日',reading:'きんようび',romaji:"kin'yōbi",en:'Friday',type:'kanji',enKana:'フライデイ'},
+      {jp:'土曜日',reading:'どようび',romaji:'doyōbi',en:'Saturday',type:'kanji',enKana:'サタデイ'},
+      {jp:'日曜日',reading:'にちようび',romaji:'nichiyōbi',en:'Sunday',type:'kanji',enKana:'サンデイ'},
+      {jp:'週末',reading:'しゅうまつ',romaji:'shūmatsu',en:'Weekend',type:'kanji',enKana:'ウィークエンド'},
+      {jp:'朝',reading:'あさ',romaji:'asa',en:'Morning',type:'kanji',enKana:'モーニング'},
+      {jp:'昼',reading:'ひる',romaji:'hiru',en:'Noon / daytime',type:'kanji',enSay:'Noon',enKana:'ヌーン'},
+      {jp:'夜',reading:'よる',romaji:'yoru',en:'Night / evening',type:'kanji',enSay:'Evening',enKana:'イブニング'},
+      {jp:'分',reading:'ふん / ぷん',romaji:'fun / pun',en:'Minute',type:'kanji',enKana:'ミニット'},
     ],
     sentences:[
-      {jp:'今日は何曜日ですか？',reading:'きょうはなんようびですか？',romaji:'Kyō wa nan-yōbi desu ka?',en:'What day is it today?'},
-      {jp:'明日は空いていますか？',reading:'あしたはあいていますか？',romaji:'Ashita wa aite imasu ka?',en:'Are you free tomorrow?'},
-      {jp:'何時に開きますか？',reading:'なんじにあきますか？',romaji:'Nanji ni akimasu ka?',en:'What time does it open?'},
-      {jp:'何時に閉まりますか？',reading:'なんじにしまりますか？',romaji:'Nanji ni shimarimasu ka?',en:'What time does it close?'},
-      {jp:'少し遅れてしまいます',reading:'すこしおくれてしまいます',romaji:'Sukoshi okurete shimaimasu',en:"I'll be a little late"},
-      {jp:'週末は営業していますか？',reading:'しゅうまつはえいぎょうしていますか？',romaji:'Shūmatsu wa eigyō shite imasu ka?',en:'Are you open on the weekend?'},
-      {jp:'あと何分くらいですか？',reading:'あとなんぷんくらいですか？',romaji:'Ato nan-pun kurai desu ka?',en:'About how many more minutes?'},
-      {jp:'午前十時にお願いします',reading:'ごぜんじゅうじにおねがいします',romaji:'Gozen jūji ni onegai shimasu',en:'At 10:00 a.m., please'},
+      {jp:'今日は何曜日ですか？',reading:'きょうはなんようびですか？',romaji:'Kyō wa nan-yōbi desu ka?',en:'What day is it today?',enKana:'ワット・デイ・イズ・イット・トゥデイ？'},
+      {jp:'明日は空いていますか？',reading:'あしたはあいていますか？',romaji:'Ashita wa aite imasu ka?',en:'Are you free tomorrow?',enKana:'アー・ユー・フリー・トゥモロー？'},
+      {jp:'何時に開きますか？',reading:'なんじにあきますか？',romaji:'Nanji ni akimasu ka?',en:'What time does it open?',enKana:'ワット・タイム・ダズ・イット・オープン？'},
+      {jp:'何時に閉まりますか？',reading:'なんじにしまりますか？',romaji:'Nanji ni shimarimasu ka?',en:'What time does it close?',enKana:'ワット・タイム・ダズ・イット・クローズ？'},
+      {jp:'少し遅れてしまいます',reading:'すこしおくれてしまいます',romaji:'Sukoshi okurete shimaimasu',en:"I'll be a little late",enKana:'アイル・ビー・ア・リトル・レイト'},
+      {jp:'週末は営業していますか？',reading:'しゅうまつはえいぎょうしていますか？',romaji:'Shūmatsu wa eigyō shite imasu ka?',en:'Are you open on the weekend?',enKana:'アー・ユー・オープン・オン・ザ・ウィークエンド？'},
+      {jp:'あと何分くらいですか？',reading:'あとなんぷんくらいですか？',romaji:'Ato nan-pun kurai desu ka?',en:'About how many more minutes?',enKana:'アバウト・ハウ・メニー・モア・ミニッツ？'},
+      {jp:'午前十時にお願いします',reading:'ごぜんじゅうじにおねがいします',romaji:'Gozen jūji ni onegai shimasu',en:'At 10:00 a.m., please',enKana:'アット・テン・エーエム、プリーズ'},
     ]
   },
   {id:'sightseeing',name:'Sightseeing',nameJp:'観光',emoji:'🗼',accent:'#e07a5f',
     words:[
-      {jp:'観光',reading:'かんこう',romaji:'kankō',en:'Sightseeing',type:'kanji'},
-      {jp:'神社',reading:'じんじゃ',romaji:'jinja',en:'Shrine',type:'kanji'},
-      {jp:'お寺',reading:'おてら',romaji:'otera',en:'Temple',type:'kanji'},
-      {jp:'城',reading:'しろ',romaji:'shiro',en:'Castle',type:'kanji'},
-      {jp:'入場券',reading:'にゅうじょうけん',romaji:'nyūjōken',en:'Admission ticket',type:'kanji'},
-      {jp:'景色',reading:'けしき',romaji:'keshiki',en:'Scenery / view',type:'kanji'},
-      {jp:'花見',reading:'はなみ',romaji:'hanami',en:'Cherry-blossom viewing',type:'kanji'},
-      {jp:'温泉',reading:'おんせん',romaji:'onsen',en:'Hot spring',type:'kanji'},
-      {jp:'博物館',reading:'はくぶつかん',romaji:'hakubutsukan',en:'Museum',type:'kanji'},
-      {jp:'美術館',reading:'びじゅつかん',romaji:'bijutsukan',en:'Art museum',type:'kanji'},
-      {jp:'お土産',reading:'おみやげ',romaji:'omiyage',en:'Souvenir',type:'kanji'},
-      {jp:'案内所',reading:'あんないじょ',romaji:'annaijo',en:'Information desk',type:'kanji'},
-      {jp:'庭園',reading:'ていえん',romaji:'teien',en:'Garden',type:'kanji'},
+      {jp:'観光',reading:'かんこう',romaji:'kankō',en:'Sightseeing',type:'kanji',enKana:'サイトシーイング'},
+      {jp:'神社',reading:'じんじゃ',romaji:'jinja',en:'Shrine',type:'kanji',enKana:'シュライン'},
+      {jp:'お寺',reading:'おてら',romaji:'otera',en:'Temple',type:'kanji',enKana:'テンプル'},
+      {jp:'城',reading:'しろ',romaji:'shiro',en:'Castle',type:'kanji',enKana:'キャッスル'},
+      {jp:'入場券',reading:'にゅうじょうけん',romaji:'nyūjōken',en:'Admission ticket',type:'kanji',enKana:'アドミッション・チケット'},
+      {jp:'景色',reading:'けしき',romaji:'keshiki',en:'Scenery / view',type:'kanji',enSay:'The view',enKana:'ザ・ビュー'},
+      {jp:'花見',reading:'はなみ',romaji:'hanami',en:'Cherry-blossom viewing',type:'kanji',enKana:'チェリーブロッサム・ビューイング'},
+      {jp:'温泉',reading:'おんせん',romaji:'onsen',en:'Hot spring',type:'kanji',enKana:'ホットスプリング'},
+      {jp:'博物館',reading:'はくぶつかん',romaji:'hakubutsukan',en:'Museum',type:'kanji',enKana:'ミュージアム'},
+      {jp:'美術館',reading:'びじゅつかん',romaji:'bijutsukan',en:'Art museum',type:'kanji',enKana:'アート・ミュージアム'},
+      {jp:'お土産',reading:'おみやげ',romaji:'omiyage',en:'Souvenir',type:'kanji',enKana:'スーベニア'},
+      {jp:'案内所',reading:'あんないじょ',romaji:'annaijo',en:'Information desk',type:'kanji',enKana:'インフォメーション・デスク'},
+      {jp:'庭園',reading:'ていえん',romaji:'teien',en:'Garden',type:'kanji',enKana:'ガーデン'},
     ],
     sentences:[
-      {jp:'写真を撮っていただけますか？',reading:'しゃしんをとっていただけますか？',romaji:'Shashin o totte itadakemasu ka?',en:'Could you take a photo for me?'},
-      {jp:'入場料はいくらですか？',reading:'にゅうじょうりょうはいくらですか？',romaji:'Nyūjōryō wa ikura desu ka?',en:'How much is admission?'},
-      {jp:'営業時間を教えてください',reading:'えいぎょうじかんをおしえてください',romaji:'Eigyō jikan o oshiete kudasai',en:'Please tell me the opening hours'},
-      {jp:'英語の音声ガイドはありますか？',reading:'えいごのおんせいガイドはありますか？',romaji:'Eigo no onsei gaido wa arimasu ka?',en:'Is there an English audio guide?'},
-      {jp:'ここで靴を脱ぎますか？',reading:'ここでくつをぬぎますか？',romaji:'Koko de kutsu o nugimasu ka?',en:'Do I take my shoes off here?'},
-      {jp:'おみやげはどこで買えますか？',reading:'おみやげはどこでかえますか？',romaji:'Omiyage wa doko de kaemasu ka?',en:'Where can I buy souvenirs?'},
-      {jp:'次のツアーは何時ですか？',reading:'つぎのツアーはなんじですか？',romaji:'Tsugi no tsuā wa nanji desu ka?',en:'What time is the next tour?'},
-      {jp:'ここは写真OKですか？',reading:'ここはしゃしんオーケーですか？',romaji:'Koko wa shashin ōkē desu ka?',en:'Is photography allowed here?'},
-      {jp:'近くに有名な場所はありますか？',reading:'ちかくにゆうめいなばしょはありますか？',romaji:'Chikaku ni yūmei na basho wa arimasu ka?',en:'Are there any famous places nearby?'},
-      {jp:'案内所はどこですか？',reading:'あんないじょはどこですか？',romaji:'Annaijo wa doko desu ka?',en:'Where is the information desk?'},
+      {jp:'写真を撮っていただけますか？',reading:'しゃしんをとっていただけますか？',romaji:'Shashin o totte itadakemasu ka?',en:'Could you take a photo for me?',enKana:'クッド・ユー・テイク・ア・フォト・フォー・ミー？'},
+      {jp:'入場料はいくらですか？',reading:'にゅうじょうりょうはいくらですか？',romaji:'Nyūjōryō wa ikura desu ka?',en:'How much is admission?',enKana:'ハウマッチ・イズ・アドミッション？'},
+      {jp:'営業時間を教えてください',reading:'えいぎょうじかんをおしえてください',romaji:'Eigyō jikan o oshiete kudasai',en:'Please tell me the opening hours',enKana:'プリーズ・テル・ミー・ザ・オープニング・アワーズ'},
+      {jp:'英語の音声ガイドはありますか？',reading:'えいごのおんせいガイドはありますか？',romaji:'Eigo no onsei gaido wa arimasu ka?',en:'Is there an English audio guide?',enKana:'イズ・ゼア・アン・イングリッシュ・オーディオ・ガイド？'},
+      {jp:'ここで靴を脱ぎますか？',reading:'ここでくつをぬぎますか？',romaji:'Koko de kutsu o nugimasu ka?',en:'Do I take my shoes off here?',enKana:'ドゥー・アイ・テイク・マイ・シューズ・オフ・ヒア？'},
+      {jp:'おみやげはどこで買えますか？',reading:'おみやげはどこでかえますか？',romaji:'Omiyage wa doko de kaemasu ka?',en:'Where can I buy souvenirs?',enKana:'ウェア・キャン・アイ・バイ・スーベニアズ？'},
+      {jp:'次のツアーは何時ですか？',reading:'つぎのツアーはなんじですか？',romaji:'Tsugi no tsuā wa nanji desu ka?',en:'What time is the next tour?',enKana:'ワット・タイム・イズ・ザ・ネクスト・ツアー？'},
+      {jp:'ここは写真OKですか？',reading:'ここはしゃしんオーケーですか？',romaji:'Koko wa shashin ōkē desu ka?',en:'Is photography allowed here?',enKana:'イズ・フォトグラフィー・アラウド・ヒア？'},
+      {jp:'近くに有名な場所はありますか？',reading:'ちかくにゆうめいなばしょはありますか？',romaji:'Chikaku ni yūmei na basho wa arimasu ka?',en:'Are there any famous places nearby?',enKana:'アー・ゼア・エニー・フェイマス・プレイシズ・ニアバイ？'},
+      {jp:'案内所はどこですか？',reading:'あんないじょはどこですか？',romaji:'Annaijo wa doko desu ka?',en:'Where is the information desk?',enKana:'ウェア・イズ・ザ・インフォメーション・デスク？'},
     ]
   },
   {id:'feelings',name:'Feelings',nameJp:'気持ち',emoji:'😊',accent:'#f7a1c4',
     words:[
-      {jp:'嬉しい',reading:'うれしい',romaji:'ureshii',en:'Happy / glad',type:'kanji'},
-      {jp:'悲しい',reading:'かなしい',romaji:'kanashii',en:'Sad',type:'kanji'},
-      {jp:'疲れた',reading:'つかれた',romaji:'tsukareta',en:'Tired',type:'kanji'},
-      {jp:'面白い',reading:'おもしろい',romaji:'omoshiroi',en:'Interesting / funny',type:'kanji'},
-      {jp:'すごい',reading:'すごい',romaji:'sugoi',en:'Amazing / wow',type:'hiragana'},
-      {jp:'かわいい',reading:'かわいい',romaji:'kawaii',en:'Cute',type:'hiragana'},
-      {jp:'大変',reading:'たいへん',romaji:'taihen',en:'Tough / serious / a lot',type:'kanji'},
-      {jp:'心配',reading:'しんぱい',romaji:'shinpai',en:'Worry',type:'kanji'},
-      {jp:'安心',reading:'あんしん',romaji:'anshin',en:'Relief / peace of mind',type:'kanji'},
-      {jp:'びっくり',reading:'びっくり',romaji:'bikkuri',en:'Surprise',type:'hiragana'},
-      {jp:'苦手',reading:'にがて',romaji:'nigate',en:'Not good at / not a fan of',type:'kanji'},
-      {jp:'最高',reading:'さいこう',romaji:'saikō',en:'The best',type:'kanji'},
+      {jp:'嬉しい',reading:'うれしい',romaji:'ureshii',en:'Happy / glad',type:'kanji',enSay:"I'm happy",enKana:'アイム・ハッピー'},
+      {jp:'悲しい',reading:'かなしい',romaji:'kanashii',en:'Sad',type:'kanji',enKana:'サッド'},
+      {jp:'疲れた',reading:'つかれた',romaji:'tsukareta',en:'Tired',type:'kanji',enKana:'タイアード'},
+      {jp:'面白い',reading:'おもしろい',romaji:'omoshiroi',en:'Interesting / funny',type:'kanji',enSay:'Interesting',enKana:'インタレスティング'},
+      {jp:'すごい',reading:'すごい',romaji:'sugoi',en:'Amazing / wow',type:'hiragana',enSay:'Amazing',enKana:'アメイジング'},
+      {jp:'かわいい',reading:'かわいい',romaji:'kawaii',en:'Cute',type:'hiragana',enKana:'キュート'},
+      {jp:'大変',reading:'たいへん',romaji:'taihen',en:'Tough / serious / a lot',type:'kanji',enSay:"That's tough",enKana:'ザッツ・タフ'},
+      {jp:'心配',reading:'しんぱい',romaji:'shinpai',en:'Worry',type:'kanji',enKana:'ウォーリー'},
+      {jp:'安心',reading:'あんしん',romaji:'anshin',en:'Relief / peace of mind',type:'kanji',enSay:"I'm relieved",enKana:'アイム・リリーブド'},
+      {jp:'びっくり',reading:'びっくり',romaji:'bikkuri',en:'Surprise',type:'hiragana',enKana:'サプライズ'},
+      {jp:'苦手',reading:'にがて',romaji:'nigate',en:'Not good at / not a fan of',type:'kanji',enSay:"I'm not good at that",enKana:'アイム・ノット・グッド・アット・ザット'},
+      {jp:'最高',reading:'さいこう',romaji:'saikō',en:'The best',type:'kanji',enKana:'ザ・ベスト'},
     ],
     sentences:[
-      {jp:'嬉しいです',reading:'うれしいです',romaji:'Ureshii desu',en:"I'm happy"},
-      {jp:'疲れました',reading:'つかれました',romaji:'Tsukaremashita',en:"I'm tired"},
-      {jp:'お腹が空きました',reading:'おなかがすきました',romaji:'Onaka ga sukimashita',en:"I'm hungry"},
-      {jp:'喉が渇きました',reading:'のどがかわきました',romaji:'Nodo ga kawakimashita',en:"I'm thirsty"},
-      {jp:'すごいですね！',reading:'すごいですね！',romaji:'Sugoi desu ne!',en:"That's amazing!"},
-      {jp:'かわいいです！',reading:'かわいいです！',romaji:'Kawaii desu!',en:"It's so cute!"},
-      {jp:'心配しないでください',reading:'しんぱいしないでください',romaji:'Shinpai shinaide kudasai',en:"Please don't worry"},
-      {jp:'楽しかったです',reading:'たのしかったです',romaji:'Tanoshikatta desu',en:'That was fun'},
-      {jp:'ちょっと難しいです',reading:'ちょっとむずかしいです',romaji:'Chotto muzukashii desu',en:"It's a bit difficult"},
-      {jp:'大丈夫ですか？',reading:'だいじょうぶですか？',romaji:'Daijōbu desu ka?',en:'Are you all right?'},
-      {jp:'びっくりしました',reading:'びっくりしました',romaji:'Bikkuri shimashita',en:'I was surprised'},
-      {jp:'最高です！',reading:'さいこうです！',romaji:'Saikō desu!',en:'This is the best!'},
+      {jp:'嬉しいです',reading:'うれしいです',romaji:'Ureshii desu',en:"I'm happy",enKana:'アイム・ハッピー'},
+      {jp:'疲れました',reading:'つかれました',romaji:'Tsukaremashita',en:"I'm tired",enKana:'アイム・タイアード'},
+      {jp:'お腹が空きました',reading:'おなかがすきました',romaji:'Onaka ga sukimashita',en:"I'm hungry",enKana:'アイム・ハングリー'},
+      {jp:'喉が渇きました',reading:'のどがかわきました',romaji:'Nodo ga kawakimashita',en:"I'm thirsty",enKana:'アイム・サースティー'},
+      {jp:'すごいですね！',reading:'すごいですね！',romaji:'Sugoi desu ne!',en:"That's amazing!",enKana:'ザッツ・アメイジング！'},
+      {jp:'かわいいです！',reading:'かわいいです！',romaji:'Kawaii desu!',en:"It's so cute!",enKana:'イッツ・ソー・キュート！'},
+      {jp:'心配しないでください',reading:'しんぱいしないでください',romaji:'Shinpai shinaide kudasai',en:"Please don't worry",enKana:'プリーズ・ドント・ウォーリー'},
+      {jp:'楽しかったです',reading:'たのしかったです',romaji:'Tanoshikatta desu',en:'That was fun',enKana:'ザット・ウォズ・ファン'},
+      {jp:'ちょっと難しいです',reading:'ちょっとむずかしいです',romaji:'Chotto muzukashii desu',en:"It's a bit difficult",enKana:'イッツ・ア・ビット・ディフィカルト'},
+      {jp:'大丈夫ですか？',reading:'だいじょうぶですか？',romaji:'Daijōbu desu ka?',en:'Are you all right?',enKana:'アー・ユー・オールライト？'},
+      {jp:'びっくりしました',reading:'びっくりしました',romaji:'Bikkuri shimashita',en:'I was surprised',enKana:'アイ・ウォズ・サプライズド'},
+      {jp:'最高です！',reading:'さいこうです！',romaji:'Saikō desu!',en:'This is the best!',enKana:'ディス・イズ・ザ・ベスト！'},
     ]
   }
 ];
-let currentCat='all',currentView='all',searchTerm='';
+const MODE_KEY='nihongo-cards-mode';
+const SLOW_KEY='nihongo-cards-slow';
+let currentCat='all',currentView='all',searchTerm='',currentMode='ja',slowMode=false;
+let voicesReady=false;
+
+const UI={
+  ja:{
+    title:'にほんご Cards ✨ Japanese ⇄ English Pocket Cards',
+    h1:'にほんご Cards',
+    icon:'🎌',
+    htmlLang:'en',
+    all:'All',
+    words:'Words',
+    phrases:'Phrases',
+    shuffle:'Shuffle',
+    search:'Search English, Japanese, romaji, or kana...',
+    none:'No cards found...<br/>Try a different search!',
+    hint:'Tap to reveal ✨',
+    type:{kanji:'kanji',hiragana:'hiragana',katakana:'katakana',phrase:'phrase'},
+    ariaToggle:'Study language',
+    slow:'Slow',
+    speakJa:'Play Japanese',
+    speakEn:'Play English',
+    fallback:"Speech isn't available in this browser. Use the written pronunciation on the card."
+  },
+  en:{
+    title:'えいご Cards ✨ 日本語⇄英語ポケットカード',
+    h1:'えいご Cards',
+    icon:'🔤',
+    htmlLang:'ja',
+    all:'すべて',
+    words:'単語',
+    phrases:'フレーズ',
+    shuffle:'シャッフル',
+    search:'日本語・英語・カタカナで検索...',
+    none:'カードが見つかりません<br/>別の言葉で探してみてください',
+    hint:'タップして答えを表示 ✨',
+    type:{kanji:'漢字',hiragana:'ひらがな',katakana:'カタカナ',phrase:'フレーズ'},
+    ariaToggle:'学習言語',
+    slow:'ゆっくり',
+    speakJa:'日本語を聞く',
+    speakEn:'英語を聞く',
+    fallback:'このブラウザでは音声を再生できません。カードの文字の発音を見てください。'
+  }
+};
+
+function loadMode(){
+  try{
+    const v=localStorage.getItem(MODE_KEY);
+    if(v==='en'||v==='ja')return v;
+  }catch(e){}
+  return 'ja';
+}
+function saveMode(mode){
+  try{localStorage.setItem(MODE_KEY,mode);}catch(e){}
+}
+function loadSlow(){
+  try{return localStorage.getItem(SLOW_KEY)==='1';}catch(e){return false;}
+}
+function saveSlow(on){
+  try{localStorage.setItem(SLOW_KEY,on?'1':'0');}catch(e){}
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function sayable(item){return item.enSay||item.en;}
+function noteFor(item){return currentMode==='en'?(item.noteJa||item.note||''): (item.note||'');}
 
 function getAllItems(){
   let items=[];
   DATA.forEach(c=>{
-    c.words.forEach(w=>items.push({...w,cat:c.id,catName:c.name,emoji:c.emoji,accent:c.accent,kind:'word'}));
-    c.sentences.forEach(s=>items.push({...s,cat:c.id,catName:c.name,emoji:c.emoji,accent:c.accent,kind:'sentence'}));
+    c.words.forEach(w=>items.push({...w,cat:c.id,catName:c.name,catNameJp:c.nameJp,emoji:c.emoji,accent:c.accent,kind:'word'}));
+    c.sentences.forEach(s=>items.push({...s,cat:c.id,catName:c.name,catNameJp:c.nameJp,emoji:c.emoji,accent:c.accent,kind:'sentence'}));
   });
   return items;
 }
@@ -701,11 +838,29 @@ function filterItems(items){
   if(currentCat!=='all')f=f.filter(i=>i.cat===currentCat);
   if(currentView==='words')f=f.filter(i=>i.kind==='word');
   if(currentView==='sentences')f=f.filter(i=>i.kind==='sentence');
-  if(searchTerm){const q=searchTerm.toLowerCase();f=f.filter(i=>i.jp.toLowerCase().includes(q)||i.reading.toLowerCase().includes(q)||i.romaji.toLowerCase().includes(q)||i.en.toLowerCase().includes(q));}
+  if(searchTerm){
+    const q=searchTerm.toLowerCase();
+    f=f.filter(i=>
+      (i.jp||'').toLowerCase().includes(q)||
+      (i.reading||'').toLowerCase().includes(q)||
+      (i.romaji||'').toLowerCase().includes(q)||
+      (i.en||'').toLowerCase().includes(q)||
+      (i.enSay||'').toLowerCase().includes(q)||
+      (i.enKana||'').toLowerCase().includes(q)||
+      (i.catName||'').toLowerCase().includes(q)||
+      (i.catNameJp||'').toLowerCase().includes(q)
+    );
+  }
   return f;
 }
 
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function typeLabel(item){
+  const ui=UI[currentMode];
+  if(item.kind==='sentence')return ui.type.phrase;
+  return ui.type[item.type]||item.type||'';
+}
 
 function renderCards(){
   const container=document.getElementById('cardContainer'),noR=document.getElementById('noResults');
@@ -719,14 +874,14 @@ function renderCards(){
     const cats=[...new Set(items.map(i=>i.cat))];
     cats.forEach(catId=>{
       const cd=DATA.find(c=>c.id===catId),ci=items.filter(i=>i.cat===catId);
-      html+=`<div class="cat-section"><div class="cat-header"><span class="cat-header-emoji">${cd.emoji}</span><h2>${cd.name}<br/><span style="color:var(--text-dim);font-size:.5rem">${cd.nameJp}</span></h2><span class="count">${ci.length}</span></div>`;
+      html+=categoryHeader(cd,ci.length);
       ci.forEach((item,i)=>{html+=renderCard(item,i);});
       html+='</div>';
     });
   } else {
     if(currentCat!=='all'){
       const cd=DATA.find(c=>c.id===currentCat);
-      html+=`<div class="cat-section"><div class="cat-header"><span class="cat-header-emoji">${cd.emoji}</span><h2>${cd.name}<br/><span style="color:var(--text-dim);font-size:.5rem">${cd.nameJp}</span></h2><span class="count">${items.length}</span></div>`;
+      html+=categoryHeader(cd,items.length);
     } else html+='<div class="cat-section">';
     items.forEach((item,i)=>{html+=renderCard(item,i);});
     html+='</div>';
@@ -735,14 +890,52 @@ function renderCards(){
   updateProgress(items.length);
 }
 
+function categoryHeader(cd,count){
+  const primary=currentMode==='en'?cd.nameJp:cd.name;
+  const secondary=currentMode==='en'?cd.name:cd.nameJp;
+  return `<div class="cat-section"><div class="cat-header"><span class="cat-header-emoji">${cd.emoji}</span><h2>${escapeHtml(primary)}<br/><span style="color:var(--text-dim);font-size:.5rem">${escapeHtml(secondary)}</span></h2><span class="count">${count}</span></div>`;
+}
+
 function renderCard(item,i){
   const d=Math.min(i*.04,.6),s=item.kind==='sentence';
-  return `<div class="card ${s?'sentence':''}" style="--card-accent:${item.accent};animation-delay:${d}s">
-    <div class="card-top"><div class="card-japanese">${item.jp}</div><span class="card-type">${item.type||(s?'phrase':'')}</span></div>
-    ${item.reading!==item.jp?`<div class="card-reading">${item.reading}</div>`:''}
-    <div class="card-romaji">${item.romaji}</div>
-    <div class="card-english">${item.en}</div>
-    ${item.note?`<div class="card-note"><span>💡 </span>${item.note}</div>`:''}
+  const learnEn=currentMode==='en';
+  const ui=UI[currentMode];
+  const enText=sayable(item);
+  const prompt=learnEn?item.jp:enText;
+  const answer=learnEn?enText:item.jp;
+  const reading=(item.reading && item.reading!==item.jp)?`<div class="card-reading">${escapeHtml(item.reading)}</div>`:'';
+  const romaji=item.romaji?`<div class="card-romaji">${escapeHtml(item.romaji)}</div>`:'';
+  const frontReading=learnEn?reading:'';
+  const backReading=learnEn?'':reading;
+  const backRomaji=learnEn?'':romaji;
+  const enkana=(learnEn && item.enKana)?`<div class="card-enkana">${escapeHtml(item.enKana)}</div>`:'';
+  const note=noteFor(item);
+  let speakBtns='';
+  if(learnEn){
+    speakBtns=`<div class="speak-btns">
+      <button type="button" class="speak-btn" data-speak-as="en" aria-label="${escapeHtml(ui.speakEn)}">🔊<span class="speak-lang">EN</span></button>
+      <button type="button" class="speak-btn speak-btn-alt" data-speak-as="ja" aria-label="${escapeHtml(ui.speakJa)}">🔊<span class="speak-lang">あ</span></button>
+    </div>`;
+  } else {
+    speakBtns=`<div class="speak-btns">
+      <button type="button" class="speak-btn" data-speak-as="ja" aria-label="${escapeHtml(ui.speakJa)}">🔊</button>
+    </div>`;
+  }
+  return `<div class="card ${s?'sentence':''}" style="--card-accent:${item.accent};animation-delay:${d}s" data-speak-en="${escapeHtml(enText)}" data-speak-ja="${escapeHtml(item.jp)}">
+    <div class="card-top">
+      <div class="card-prompt">${escapeHtml(prompt)}</div>
+      <div class="card-top-right">
+        <span class="card-type">${escapeHtml(typeLabel(item))}</span>
+        ${speakBtns}
+      </div>
+    </div>
+    ${frontReading}
+    <div class="flip-hint">${ui.hint}</div>
+    <div class="card-back">
+      <div class="card-answer">${escapeHtml(answer)}</div>
+      ${enkana}${backReading}${backRomaji}
+      ${note?`<div class="card-note"><span>💡 </span>${escapeHtml(note)}</div>`:''}
+    </div>
   </div>`;
 }
 
@@ -754,8 +947,12 @@ function updateProgress(shown){
 
 function renderCatNav(){
   const nav=document.getElementById('catNav');
-  let html=`<button class="cat-btn active" data-cat="all"><span class="cat-emoji">✨</span>All</button>`;
-  DATA.forEach(c=>{html+=`<button class="cat-btn" data-cat="${c.id}" style="--accent:${c.accent}"><span class="cat-emoji">${c.emoji}</span>${c.name}</button>`;});
+  const allLabel=UI[currentMode].all;
+  let html=`<button class="cat-btn${currentCat==='all'?' active':''}" data-cat="all"><span class="cat-emoji">✨</span>${escapeHtml(allLabel)}</button>`;
+  DATA.forEach(c=>{
+    const label=currentMode==='en'?c.nameJp:c.name;
+    html+=`<button class="cat-btn${currentCat===c.id?' active':''}" data-cat="${c.id}" style="--accent:${c.accent}"><span class="cat-emoji">${c.emoji}</span>${escapeHtml(label)}</button>`;
+  });
   nav.innerHTML=html;
   nav.querySelectorAll('.cat-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
@@ -765,6 +962,141 @@ function renderCatNav(){
     });
   });
 }
+
+function applyChrome(){
+  const ui=UI[currentMode];
+  document.documentElement.lang=ui.htmlLang;
+  document.title=ui.title;
+  document.getElementById('headerTitle').textContent=ui.h1;
+  document.getElementById('headerIcon').textContent=ui.icon;
+  document.getElementById('searchInput').placeholder=ui.search;
+  document.getElementById('noResultsText').innerHTML=ui.none;
+  document.querySelector('.mode-toggle').setAttribute('aria-label',ui.ariaToggle);
+  document.body.classList.toggle('mode-ja',currentMode==='ja');
+  document.body.classList.toggle('mode-en',currentMode==='en');
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===currentMode));
+  document.getElementById('slowLabel').textContent=ui.slow;
+  document.getElementById('slowBtn').setAttribute('aria-pressed',slowMode?'true':'false');
+  const labels={all:ui.all,words:ui.words,sentences:ui.phrases,shuffle:ui.shuffle};
+  document.querySelectorAll('.bottom-btn').forEach(btn=>{
+    const lab=btn.querySelector('.b-label');
+    if(lab)lab.textContent=labels[btn.dataset.view]||lab.textContent;
+  });
+}
+
+function setMode(mode){
+  if(mode!=='ja'&&mode!=='en')mode='ja';
+  currentMode=mode;
+  saveMode(mode);
+  applyChrome();
+  renderCatNav();
+  renderCards();
+}
+
+function setSlow(on){
+  slowMode=!!on;
+  saveSlow(slowMode);
+  document.getElementById('slowBtn').setAttribute('aria-pressed',slowMode?'true':'false');
+}
+
+function canSpeak(){
+  return typeof window.speechSynthesis!=='undefined' && typeof window.SpeechSynthesisUtterance!=='undefined';
+}
+
+function scoreVoice(v,lang){
+  const l=(v.lang||'').toLowerCase();
+  const want=lang.toLowerCase();
+  if(l!==want && !l.startsWith(want.slice(0,2)))return -1;
+  let s=l===want?20:10;
+  const n=(v.name||'').toLowerCase();
+  if(/whisper|novelty|zarvox|bells|bad news|boing|bubbles|cellos|good news|jester|junior|kathy|organ|princess|ralph|trinoids|wobbles|superstar/i.test(n))s-=25;
+  if(/google|enhanced|premium|natural|neural|online \(natural\)/i.test(n))s+=8;
+  if(want.startsWith('en') && /samantha|alex|allison|ava|aria|jenny|guy|davis|susan|samantha/i.test(n))s+=6;
+  if(want.startsWith('ja') && /kyoko|otoya|nanami|haruka|ichiro|sayaka|o-ren|hattori/i.test(n))s+=6;
+  if(v.default)s+=2;
+  if(v.localService)s+=1;
+  return s;
+}
+
+function pickVoice(lang){
+  if(!canSpeak())return null;
+  const voices=speechSynthesis.getVoices()||[];
+  let best=null,bestScore=-1;
+  voices.forEach(v=>{
+    const sc=scoreVoice(v,lang);
+    if(sc>bestScore){bestScore=sc;best=v;}
+  });
+  return bestScore>0?best:null;
+}
+
+function showSpeakFallback(){
+  const toast=document.getElementById('speakToast');
+  toast.textContent=UI[currentMode].fallback;
+  toast.classList.add('show');
+  clearTimeout(showSpeakFallback._t);
+  showSpeakFallback._t=setTimeout(()=>toast.classList.remove('show'),3200);
+}
+
+function speak(text,lang,btn){
+  if(!text)return;
+  // Call speak() synchronously from the tap so iOS Safari accepts the gesture.
+  if(!canSpeak()){showSpeakFallback();return;}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=lang;
+    u.rate=slowMode?0.7:1;
+    const v=pickVoice(lang);
+    if(v)u.voice=v;
+    if(btn){
+      document.querySelectorAll('.speak-btn.speaking').forEach(b=>b.classList.remove('speaking'));
+      btn.classList.add('speaking');
+      u.onend=()=>btn.classList.remove('speaking');
+      u.onerror=()=>btn.classList.remove('speaking');
+    }
+    speechSynthesis.speak(u);
+  }catch(err){
+    showSpeakFallback();
+  }
+}
+
+function initSpeech(){
+  if(!canSpeak())return;
+  const refresh=()=>{voicesReady=true;};
+  try{
+    const already=speechSynthesis.getVoices();
+    if(already&&already.length)voicesReady=true;
+    if(typeof speechSynthesis.addEventListener==='function'){
+      speechSynthesis.addEventListener('voiceschanged',()=>{voicesReady=true;});
+    }else{
+      speechSynthesis.onvoiceschanged=()=>{voicesReady=true;};
+    }
+  }catch(e){}
+}
+
+document.getElementById('cardContainer').addEventListener('click',e=>{
+  const speakBtn=e.target.closest('.speak-btn');
+  if(speakBtn){
+    e.preventDefault();e.stopPropagation();
+    const card=speakBtn.closest('.card');
+    if(!card)return;
+    const as=speakBtn.dataset.speakAs||(currentMode==='en'?'en':'ja');
+    const text=as==='en'?card.dataset.speakEn:card.dataset.speakJa;
+    const lang=as==='en'?'en-US':'ja-JP';
+    // Reveal the answer when speaking the target language so written pronunciation is visible.
+    if((currentMode==='en'&&as==='en')||(currentMode==='ja'&&as==='ja'))card.classList.add('revealed');
+    speak(text,lang,speakBtn);
+    return;
+  }
+  const card=e.target.closest('.card');
+  if(card)card.classList.toggle('revealed');
+});
+
+document.querySelectorAll('.mode-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>setMode(btn.dataset.mode));
+});
+
+document.getElementById('slowBtn').addEventListener('click',()=>setSlow(!slowMode));
 
 document.querySelectorAll('.bottom-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
@@ -788,7 +1120,17 @@ function createStars(){
   }
 }
 
-createStars();renderCatNav();renderCards();
+function init(){
+  currentMode=loadMode();
+  slowMode=loadSlow();
+  applyChrome();
+  createStars();
+  initSpeech();
+  renderCatNav();
+  renderCards();
+}
+
+init();
 </script>
 </body>
 </html>
